@@ -1,0 +1,2558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sugar-qamar | عالم الكيك الفاخر والتقديمات</title>
+    <!-- خطوط جوجل العربية الفاخرة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS SDK للمزامنة السحابية الاختيارية -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                        serif: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        cream: '#FFFFFF',
+                        blush: {
+                            50: '#FFF9FB',
+                            100: '#FDF2F6',
+                            200: '#F8DDE6',
+                            300: '#F0B6C8',
+                        },
+                        roseDark: {
+                            DEFAULT: '#D97E99',
+                            light: '#E8A0B4',
+                            dark: '#B85D78',
+                        },
+                        gold: {
+                            DEFAULT: '#D4AF37',
+                            dark: '#B08D22',
+                            light: '#F8ECC2',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(217, 126, 153, 0.14)',
+                        'gold': '0 8px 20px -4px rgba(212, 175, 55, 0.22)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFFFF;
+            color: #4A353B;
+            overflow-x: hidden;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #E7CA6B 50%, #B89223 100%);
+        }
+        .rose-gradient {
+            background: linear-gradient(135deg, #E8A0B4 0%, #D97E99 100%);
+        }
+        /* خطوط باتيسري باريسية ناعمة بالوردي الباستيل والأبيض */
+        .patisserie-stripes {
+            background: repeating-linear-gradient(
+                90deg,
+                #F5D5E0 0px,
+                #F5D5E0 18px,
+                #FFFFFF 18px,
+                #FFFFFF 36px
+            );
+        }
+        .hero-pattern {
+            background: linear-gradient(180deg, #FFF9FB 0%, #FFFFFF 100%);
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9FB;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F0B6C8;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D97E99;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush-200 selection:text-roseDark-dark">
+
+    <!-- شريط ديكوري علوي بخطوط الباتيسري الباريسية (وردي باستيل وأبيض) -->
+    <div class="h-3 w-full patisserie-stripes border-b border-blush-200/70"></div>
+
+    <!-- الهيدر الرئيسي -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-blush-200/70 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- الشعار -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 rounded-2xl rose-gradient flex items-center justify-center text-white shadow-soft group-hover:scale-105 transition-transform border border-gold/40">
+                    <i class="fa-solid fa-cake-candles text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-2xl sm:text-3xl font-bold text-roseDark-dark tracking-wide leading-none">Sugar-qamar</h1>
+                    <p class="text-[11px] text-gold-dark font-semibold mt-0.5">فن الكيك الفاخر والتقديمات</p>
+                </div>
+            </a>
+
+            <!-- روابط التنقل للكمبيوتر -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-[#4A353B]">
+                <a href="#catalog" class="hover:text-roseDark transition-colors">تشكيلة الكيك</a>
+                <a href="#features" class="hover:text-roseDark transition-colors">مميزاتنا</a>
+                <a href="#reviews" class="hover:text-roseDark transition-colors">آراء العملاء</a>
+            </nav>
+
+            <!-- أزرار الإجراءات السريعة -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- زر طلباتي -->
+                <button type="button" onclick="openMyOrdersModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark text-xs sm:text-sm font-bold transition-colors border border-blush-200" title="متابعة طلباتي">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span class="hidden sm:inline">طلباتي</span>
+                    <span id="myOrdersBadge" class="bg-roseDark text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+
+                <!-- زر المفضلة السريع -->
+                <button type="button" onclick="filterByFavorites()" class="relative p-2.5 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark transition-colors border border-blush-200" title="المفضلة">
+                    <i class="fa-solid fa-heart text-base"></i>
+                    <span id="favCountBadge" class="absolute -top-1.5 -right-1.5 bg-gold text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                </button>
+
+                <!-- زر السلة -->
+                <button type="button" onclick="toggleCart(true)" class="relative flex items-center gap-2 px-3.5 py-2.5 rounded-xl rose-gradient text-white hover:opacity-95 transition-all shadow-soft">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span class="hidden sm:inline text-sm font-bold">السلة</span>
+                    <span id="cartCountBadge" class="bg-white text-roseDark-dark text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم الترحيب (Hero Section) -->
+    <section class="relative hero-pattern pt-10 pb-16 sm:py-16 overflow-hidden border-b border-blush-200/70">
+        <!-- دوائر ديكورية ناعمة -->
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-blush-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- النصوص والأزرار -->
+                <div class="lg:col-span-7 text-center lg:text-right space-y-7">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blush-200 shadow-sm text-roseDark-dark text-xs sm:text-sm font-bold">
+                        <i class="fa-solid fa-sparkles text-gold"></i>
+                        <span>نخبز السعادة بكل حب وإتقان في Sugar-qamar</span>
+                    </div>
+
+                    <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-roseDark-dark leading-tight">
+                        لحظاتك السعيدة تستحق
+                        <span class="text-transparent bg-clip-text gold-gradient block sm:inline">لمسة من الفخامة</span>
+                    </h2>
+
+                    <!-- زر الانتقال السريع للتشكيلة -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-1">
+                        <a href="#catalog" class="w-full sm:w-auto px-9 py-4 rounded-2xl rose-gradient text-white font-bold text-base shadow-soft hover:shadow-lg hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-cake-candles"></i>
+                            <span>تصفح التشكيلة</span>
+                        </a>
+                    </div>
+
+                    <!-- إحصائيات المتجر السريعة -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-blush-200/70 max-w-xl mx-auto lg:mx-0">
+                        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-blush-200/80 shadow-sm text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-roseDark-dark">+850</div>
+                            <div class="text-xs text-gray-500 font-medium mt-0.5">كيكة مصنوعة بحب</div>
+                        </div>
+                        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-blush-200/80 shadow-sm text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-gold-dark flex items-center justify-center gap-1">
+                                <span id="heroRatingAvg">5.0</span>
+                                <i class="fa-solid fa-star text-sm text-gold"></i>
+                            </div>
+                            <div id="heroRatingCountText" class="text-xs text-gray-500 font-medium mt-0.5">تقييم عملائنا</div>
+                        </div>
+                        <div class="bg-white p-3 sm:p-4 rounded-2xl border border-blush-200/80 shadow-sm text-center">
+                            <div class="text-xl sm:text-2xl font-extrabold text-roseDark-dark">100%</div>
+                            <div class="text-xs text-gray-500 font-medium mt-0.5">استلام شخصي طازج</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة الغلاف الاحترافية -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative mx-auto max-w-md lg:max-w-full">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-blush-200 to-blush-100 rounded-[2.5rem] rotate-3 scale-105"></div>
+                        <div class="relative rounded-[2.2rem] overflow-hidden border-4 border-white shadow-xl bg-blush-50 aspect-[4/4.3]">
+                            <img
+                                src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85"
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x850/FDF2F6/D97E99?text=Sugar-qamar+Luxury+Cakes';"
+                                alt="كيكة فاخرة من Sugar-qamar"
+                                class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            >
+                            <div class="absolute bottom-4 right-4 left-4 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-lg border border-blush-200 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-blush-100 text-roseDark-dark flex items-center justify-center text-lg">
+                                        <i class="fa-solid fa-house-chimney"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-roseDark-dark">استلام شخصي في موعدك</h4>
+                                        <p class="text-xs text-gray-500">يُحضّر طازجاً خصيصاً لوقت استلامك</p>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-lg bg-blush-100 text-roseDark-dark text-xs font-extrabold">طازج يومياً</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- شريط مزايا المتجر -->
+    <section id="features" class="py-10 bg-white border-b border-blush-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-blush-50 border border-blush-200/70">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-gold-dark flex items-center justify-center text-xl shadow-sm shrink-0 border border-gold/30">
+                        <i class="fa-solid fa-pen-nib"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-roseDark-dark text-base">عبارات إهداء مجانية</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">أضيفي لمستك الخاصة وعبارة التهنئة على الكيكة بكل أناقة.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-blush-50 border border-blush-200/70">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-roseDark-dark flex items-center justify-center text-xl shadow-sm shrink-0 border border-blush-200">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-roseDark-dark text-base">مكونات طبيعية فاخرة</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">نستخدم أجود أنواع الشوكولاتة والكريمة الطبيعية الطازجة.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-4 p-5 rounded-2xl bg-blush-50 border border-blush-200/70">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-gold-dark flex items-center justify-center text-xl shadow-sm shrink-0 border border-gold/30">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-roseDark-dark text-base">جاهزية للاستلام في موعدك</h3>
+                        <p class="text-xs text-gray-600 mt-1 leading-relaxed">نحرص على تجهيز طلبك بأجمل تغليف ليكون جاهزاً للاستلام في الوقت المحدد.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم تشكيلة الكيك والبحث والفلترة -->
+    <section id="catalog" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-roseDark-dark bg-blush-100 px-3.5 py-1 rounded-full">قائمة Sugar-qamar</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-roseDark-dark mt-3">تشكيلة الكيك الفاخرة</h2>
+            <p class="text-gray-600 text-sm sm:text-base mt-2">اختاري كيكتك المفضلة وحددي الحجم المناسب وعبارة الإهداء بكل سهولة</p>
+        </div>
+
+        <!-- أدوات البحث والترتيب -->
+        <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-soft border border-blush-200/80 mb-8">
+            <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                <!-- مربع البحث -->
+                <div class="relative w-full md:w-96">
+                    <i class="fa-solid fa-magnifying-glass absolute right-4 top-1/2 -translate-y-1/2 text-roseDark"></i>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        oninput="renderProducts()"
+                        placeholder="ابحثي باسم الكيكة أو المكونات (فراولة، شوكولاتة...)"
+                        class="w-full pr-11 pl-4 py-3 rounded-2xl bg-blush-50 border border-blush-200 focus:border-roseDark focus:bg-white focus:outline-none text-sm transition-all"
+                    >
+                </div>
+
+                <!-- قائمة الترتيب -->
+                <div class="flex items-center gap-3 w-full md:w-auto">
+                    <label for="sortSelect" class="text-xs sm:text-sm font-bold text-gray-600 whitespace-nowrap">
+                        <i class="fa-solid fa-arrow-down-wide-short text-roseDark ml-1"></i> ترتيب حسب:
+                    </label>
+                    <select
+                        id="sortSelect"
+                        onchange="renderProducts()"
+                        class="w-full md:w-56 px-4 py-3 rounded-2xl bg-blush-50 border border-blush-200 focus:border-roseDark focus:bg-white focus:outline-none text-sm font-semibold text-roseDark-dark cursor-pointer"
+                    >
+                        <option value="popular">الأكثر طلباً</option>
+                        <option value="rating">الأعلى تقييماً</option>
+                        <option value="price-asc">السعر: من الأقل للأعلى</option>
+                        <option value="price-desc">السعر: من الأعلى للأقل</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- تبويبات الأقسام الديناميكية -->
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-blush-100">
+                <!-- يتم توليدها تلقائياً عبر الجافاسكربت -->
+            </div>
+        </div>
+
+        <!-- شبكة عرض المنتجات -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات هنا -->
+        </div>
+
+        <!-- رسالة أنيقة عند خلو المتجر من الأصناف أو عدم وجود نتائج بحث -->
+        <div id="emptyProductsState" class="hidden text-center py-16 px-6 bg-blush-50/70 rounded-3xl border border-blush-200">
+            <div class="w-16 h-16 rounded-full bg-white text-roseDark flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm border border-blush-200">
+                <i class="fa-solid fa-cake-candles"></i>
+            </div>
+            <h3 id="emptyStateTitle" class="text-lg sm:text-xl font-bold text-roseDark-dark">تشكيلتنا تُحضّر بكل حب..</h3>
+            <p id="emptyStateDesc" class="text-sm text-gray-600 mt-1.5 max-w-md mx-auto">ترقبوا إضافة أصنافنا الجديدة قريباً، أو تصفحوا أقسام المتجر المتاحة.</p>
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-5">
+                <button type="button" id="emptyResetBtn" onclick="resetFilters()" class="hidden px-6 py-3 rounded-2xl bg-white border border-blush-200 text-roseDark-dark text-sm font-bold">عرض كل التشكيلة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آراء العملاء -->
+    <section id="reviews" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-blush-50/70 border border-blush-200/80 rounded-3xl p-5 sm:p-7 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="space-y-1.5">
+                <span class="inline-block text-xs font-extrabold text-roseDark-dark bg-white border border-blush-200 px-3.5 py-1 rounded-full">تجارب حقيقية</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-roseDark-dark">ماذا يقول عملاؤنا؟</h2>
+                <div class="flex flex-wrap items-center gap-2.5 pt-1 text-sm">
+                    <div class="flex items-center gap-1 bg-white px-3 py-1 rounded-xl border border-blush-200">
+                        <i class="fa-solid fa-star text-gold text-sm"></i>
+                        <span id="reviewsSummaryAvg" class="font-extrabold text-roseDark-dark">5.0</span>
+                        <span class="text-gray-400 text-xs">/ 5</span>
+                    </div>
+                    <span id="reviewsSummaryCount" class="text-gray-600 font-semibold text-xs sm:text-sm">بناءً على 0 تقييم</span>
+                </div>
+            </div>
+            <button type="button" onclick="openReviewModal()" class="w-full md:w-auto px-6 py-3.5 rounded-2xl rose-gradient text-white font-bold text-sm shadow-soft hover:opacity-95 transition-all flex items-center justify-center gap-2 shrink-0">
+                <i class="fa-solid fa-star text-gold-light"></i>
+                <span>أضيفي تقييمك للمتجر</span>
+            </button>
+        </div>
+
+        <div id="reviewsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- يتم عرض التقييمات هنا -->
+        </div>
+    </section>
+
+    <!-- الفوتر ورابط دخول الإدارة المخفي -->
+    <footer class="bg-blush-100 text-[#4A353B] border-t border-blush-200 pt-14 pb-8 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-blush-200">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl rose-gradient flex items-center justify-center text-white shadow-sm border border-gold/40">
+                            <i class="fa-solid fa-cake-candles text-lg"></i>
+                        </div>
+                        <span class="font-serif text-2xl font-bold text-roseDark-dark tracking-wide">Sugar-qamar</span>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        متجر متخصص في صناعة أرقى أنواع الكيك وتقديمات المناسبات السعيدة بنظام الاستلام الشخصي في الموعد المحدد بكل حب وإتقان.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-roseDark-dark text-base mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-600">
+                        <li><a href="#catalog" class="hover:text-roseDark-dark transition-colors">تشكيلة الكيك الجاهزة</a></li>
+                        <li><a href="#features" class="hover:text-roseDark-dark transition-colors">مميزاتنا</a></li>
+                        <li><button type="button" onclick="openMyOrdersModal()" class="hover:text-roseDark-dark transition-colors">متابعة طلباتي السابقة</button></li>
+                        <li><button type="button" onclick="openReviewModal()" class="hover:text-roseDark-dark transition-colors">إضافة تقييم</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold text-roseDark-dark text-base mb-4">تواصلي معنا</h4>
+                    <div class="space-y-3 text-sm text-gray-600">
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-roseDark text-lg"></i>
+                            <a href="https://wa.me/967770368381" target="_blank" rel="noopener noreferrer" dir="ltr" class="hover:underline font-semibold">+967 770 368 381</a>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-house-chimney text-gold-dark"></i>
+                            <span>الاستلام الشخصي من المنزل في الموعد المتفق عليه</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-clock text-roseDark"></i>
+                            <span>نستقبل طلباتكم يومياً بكل حب</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© <span id="currentYear"></span> جميع الحقوق محفوظة لمتجر Sugar-qamar</p>
+                <!-- زر دخول لوحة الإدارة في أسفل الموقع -->
+                <button type="button" id="adminLoginFooterBtn" onclick="openAdminAccess()" class="px-3.5 py-1.5 rounded-xl bg-white/80 hover:bg-white text-roseDark-dark font-bold border border-blush-200 transition-colors flex items-center gap-1.5 shadow-2xs cursor-pointer">
+                    <i class="fa-solid fa-lock text-gold-dark text-xs"></i>
+                    <span>دخول الإدارة</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- النوافذ المنبثقة (Modals & Drawers) -->
+    <!-- ========================================== -->
+
+    <!-- 1. نافذة تخصيص الكيكة الجاهزة -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto" onclick="handleBackdropClose(event, 'productModal')">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-blush-200 my-auto" onclick="event.stopPropagation()">
+            <div class="relative">
+                <button type="button" onclick="closeProductModal()" class="absolute top-4 left-4 z-10 w-10 h-10 rounded-full bg-white/90 text-roseDark hover:bg-roseDark hover:text-white flex items-center justify-center shadow-md transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <div class="h-64 sm:h-72 bg-blush-100 relative overflow-hidden">
+                    <img id="modalProductImg" src="" alt="" class="w-full h-full object-cover">
+                    <span id="modalProductCategory" class="absolute bottom-4 right-4 px-3.5 py-1 rounded-full bg-white/95 text-roseDark text-xs font-extrabold shadow-sm"></span>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 space-y-5">
+                <div class="flex items-start justify-between gap-4">
+                    <div>
+                        <h3 id="modalProductTitle" class="font-serif text-2xl sm:text-3xl font-bold text-roseDark"></h3>
+                        <p id="modalProductDesc" class="text-sm text-gray-600 mt-1.5 leading-relaxed"></p>
+                    </div>
+                    <div class="flex items-center gap-1 bg-gold/15 px-3 py-1.5 rounded-xl text-gold-dark font-bold text-sm shrink-0">
+                        <i class="fa-solid fa-star text-gold"></i>
+                        <span id="modalProductRating">4.9</span>
+                    </div>
+                </div>
+
+                <!-- اختيار الحجم -->
+                <div>
+                    <label class="block text-sm font-bold text-roseDark mb-2.5">اختاري الحجم المناسب:</label>
+                    <div id="modalSizeOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <!-- أزرار الأحجام تتولد هنا -->
+                    </div>
+                </div>
+
+                <!-- عبارة الإهداء -->
+                <div>
+                    <label for="modalGiftText" class="block text-sm font-bold text-roseDark mb-2">
+                        <i class="fa-solid fa-pen-nib text-gold ml-1"></i> عبارة الإهداء على الكيكة (اختياري)
+                    </label>
+                    <input type="text" id="modalGiftText" placeholder="اكتبي العبارة التي تودين كتابتها على الكيكة..." class="w-full px-4 py-3 rounded-2xl bg-blush-50/70 border border-blush-200 focus:border-roseDark focus:bg-white focus:outline-none text-sm">
+                </div>
+
+                <!-- الكمية والسعر الإجمالي -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-blush-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-sm font-bold text-gray-700">الكمية:</span>
+                        <div class="flex items-center bg-blush-50 rounded-xl border border-blush-200 p-1">
+                            <button type="button" onclick="changeModalQty(-1)" class="w-8 h-8 rounded-lg bg-white text-roseDark font-bold hover:bg-blush-100">-</button>
+                            <span id="modalQtyDisplay" class="w-10 text-center font-extrabold text-roseDark">1</span>
+                            <button type="button" onclick="changeModalQty(1)" class="w-8 h-8 rounded-lg bg-white text-roseDark font-bold hover:bg-blush-100">+</button>
+                        </div>
+                    </div>
+
+                    <div class="text-left">
+                        <span class="text-xs text-gray-500 block">الإجمالي</span>
+                        <span id="modalTotalPrice" class="text-2xl font-extrabold text-roseDark">0 ر.ي</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button type="button" onclick="addConfiguredProductToCart(false)" class="py-3.5 px-5 rounded-2xl bg-blush-100 hover:bg-blush-200 text-roseDark font-bold text-sm transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>إضافة للسلة</span>
+                    </button>
+                    <button type="button" onclick="addConfiguredProductToCart(true)" class="py-3.5 px-5 rounded-2xl rose-gradient text-white font-bold text-sm shadow-soft hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>اطلب الآن</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. السلة الجانبية وإتمام الطلب عبر الواتساب (استلام شخصي فقط) -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+        <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="absolute top-0 left-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col border-r border-blush-200">
+            <!-- رأس السلة -->
+            <div class="p-5 bg-white border-b border-blush-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl rose-gradient text-white flex items-center justify-center">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg text-roseDark-dark leading-none">سلة الطلبات</h3>
+                        <span class="text-[11px] text-gold-dark font-semibold">استلام شخصي في الموعد</span>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-blush-50 text-roseDark hover:bg-blush-100 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- محتوى السلة القابل للتمرير -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-5">
+                <div id="cartItemsList" class="space-y-3">
+                    <!-- عناصر السلة -->
+                </div>
+
+                <!-- بيانات العميل وموعد الاستلام -->
+                <div id="checkoutDetailsSection" class="hidden space-y-4 pt-4 border-t border-blush-200">
+                    <div class="bg-blush-50/70 p-4 rounded-2xl border border-blush-200 space-y-3">
+                        <h4 class="font-bold text-sm text-roseDark-dark flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-clock text-gold-dark"></i> بيانات العميل وموعد الاستلام
+                        </h4>
+                        <div>
+                            <label for="custName" class="block text-xs font-bold text-gray-700 mb-1">اسم العميل *</label>
+                            <input type="text" id="custName" placeholder="اكتب اسمك الكامل" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm focus:outline-none focus:border-roseDark">
+                        </div>
+                        <div>
+                            <label for="custPhone" class="block text-xs font-bold text-gray-700 mb-1">رقم الجوال / الواتساب (اختياري)</label>
+                            <input type="tel" id="custPhone" placeholder="رقم التواصل (اختياري)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-sm focus:outline-none focus:border-roseDark">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="custDate" class="block text-xs font-bold text-gray-700 mb-1">تاريخ الاستلام *</label>
+                                <input type="date" id="custDate" class="w-full px-3 py-2.5 rounded-xl bg-white border border-blush-200 text-xs focus:outline-none focus:border-roseDark">
+                            </div>
+                            <div>
+                                <label for="custTime" class="block text-xs font-bold text-gray-700 mb-1">وقت الاستلام (متى يبغاه) *</label>
+                                <input type="text" id="custTime" placeholder="مثال: 5 العصر أو 9 مساءً" class="w-full px-3 py-2.5 rounded-xl bg-white border border-blush-200 text-xs focus:outline-none focus:border-roseDark">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- إجمالي الطلب البسيط -->
+                    <div id="simpleTotalBox" class="bg-white px-4 py-3.5 rounded-2xl border border-blush-200 flex items-center justify-between">
+                        <span class="text-sm font-bold text-gray-600">إجمالي الأصناف المختارة:</span>
+                        <span id="summaryTotal" class="text-lg font-extrabold text-roseDark-dark">0 ر.ي</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر إتمام الطلب -->
+            <div id="cartFooter" class="p-4 bg-white border-t border-blush-100 hidden">
+                <button type="button" onclick="checkoutViaWhatsApp()" class="w-full py-4 px-6 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-base shadow-md transition-all flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>إرسال الطلب عبر واتساب</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نافذة طلباتي (سجل طلبات الزبون) -->
+    <div id="myOrdersModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto" onclick="handleBackdropClose(event, 'myOrdersModal')">
+        <div class="bg-white rounded-3xl max-w-xl w-full max-h-[85vh] flex flex-col shadow-2xl border border-blush-200 my-auto" onclick="event.stopPropagation()">
+            <div class="p-5 border-b border-blush-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-blush-100 text-roseDark flex items-center justify-center">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-roseDark">سجل طلباتي</h3>
+                </div>
+                <button type="button" onclick="closeModal('myOrdersModal')" class="w-9 h-9 rounded-xl bg-blush-50 text-roseDark hover:bg-blush-100 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="myOrdersList" class="p-5 overflow-y-auto space-y-4 flex-1">
+                <!-- قائمة الطلبات -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. نافذة إضافة تقييم جديد -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm overflow-y-auto" onclick="handleBackdropClose(event, 'reviewModal')">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-blush-200 my-auto" onclick="event.stopPropagation()">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-blush-100">
+                <div>
+                    <h3 class="font-bold text-lg text-roseDark-dark">شاركينا رأيك في Sugar-qamar</h3>
+                    <p class="text-xs text-gray-500 mt-0.5">رأيك يسعدنا ويساعد عملاءنا على اختيار الأفضل</p>
+                </div>
+                <button type="button" onclick="closeModal('reviewModal')" class="w-9 h-9 rounded-xl bg-blush-50 text-roseDark-dark hover:bg-blush-100 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="reviewForm" onsubmit="submitNewReview(event)" novalidate class="space-y-4">
+                <div>
+                    <label for="revName" class="block text-xs font-bold text-gray-700 mb-1.5">اسمك الكريم *</label>
+                    <input type="text" id="revName" placeholder="مثال: سارة محمد" oninput="clearReviewFieldError('revNameError')" class="w-full min-w-0 px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm focus:outline-none focus:border-roseDark focus:bg-white transition-colors">
+                    <p id="revNameError" class="hidden text-xs text-red-500 font-semibold mt-1"></p>
+                </div>
+
+                <!-- اختيار النجوم التفاعلي (من 1 إلى 5 نجوم) -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 mb-1.5">اختاري تقييمك بالنجوم *</label>
+                    <div class="p-3.5 rounded-2xl bg-blush-50/70 border border-blush-200 flex flex-col items-center gap-2">
+                        <div id="starRatingSelector" class="flex items-center justify-center gap-2" role="radiogroup" aria-label="التقييم بالنجوم من 1 إلى 5" onmouseleave="resetStarHover()">
+                            <button type="button" data-star="1" onclick="selectStarRating(1)" onmouseenter="previewStarRating(1)" class="star-btn w-10 h-10 rounded-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 focus:outline-none" aria-label="نجمة واحدة">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button type="button" data-star="2" onclick="selectStarRating(2)" onmouseenter="previewStarRating(2)" class="star-btn w-10 h-10 rounded-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 focus:outline-none" aria-label="نجمتان">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button type="button" data-star="3" onclick="selectStarRating(3)" onmouseenter="previewStarRating(3)" class="star-btn w-10 h-10 rounded-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 focus:outline-none" aria-label="3 نجوم">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button type="button" data-star="4" onclick="selectStarRating(4)" onmouseenter="previewStarRating(4)" class="star-btn w-10 h-10 rounded-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 focus:outline-none" aria-label="4 نجوم">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                            <button type="button" data-star="5" onclick="selectStarRating(5)" onmouseenter="previewStarRating(5)" class="star-btn w-10 h-10 rounded-xl flex items-center justify-center text-2xl transition-transform hover:scale-110 focus:outline-none" aria-label="5 نجوم">
+                                <i class="fa-regular fa-star"></i>
+                            </button>
+                        </div>
+                        <input type="hidden" id="revRating" value="5">
+                        <div id="revRatingLabel" class="text-xs font-bold text-gold-dark">5 من 5 نجوم — ممتاز جداً</div>
+                    </div>
+                    <p id="revRatingError" class="hidden text-xs text-red-500 font-semibold mt-1"></p>
+                </div>
+
+                <div>
+                    <label for="revComment" class="block text-xs font-bold text-gray-700 mb-1.5">تعليقك وتجربتك *</label>
+                    <textarea id="revComment" rows="3" placeholder="اكتبي رأيك في الطعم والتغليف وجاهزية الطلب في الموعد..." oninput="clearReviewFieldError('revCommentError')" class="w-full min-w-0 px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm focus:outline-none focus:border-roseDark focus:bg-white transition-colors"></textarea>
+                    <p id="revCommentError" class="hidden text-xs text-red-500 font-semibold mt-1"></p>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('reviewModal')" class="px-4 py-3.5 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark font-bold text-sm transition-colors">إلغاء</button>
+                    <button type="submit" class="flex-1 py-3.5 rounded-xl rose-gradient text-white font-bold text-sm shadow-soft hover:opacity-95 transition-all">نشر التقييم</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. نافذة الرمز السري لدخول الإدارة -->
+    <div id="adminPinModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/60 backdrop-blur-sm overflow-y-auto" onclick="handleBackdropClose(event, 'adminPinModal')">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 text-center shadow-2xl border-2 border-gold/40 my-auto" onclick="event.stopPropagation()">
+            <div class="w-14 h-14 rounded-2xl rose-gradient text-gold-light flex items-center justify-center text-2xl mx-auto mb-4 shadow-soft border border-gold/40">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h3 class="font-bold text-xl text-roseDark-dark">دخول لوحة الإدارة</h3>
+            <p class="text-xs text-gray-500 mt-1 mb-5">أدخلي الرمز السري الخاص بالتاجر لفتح لوحة التحكم</p>
+
+            <form id="adminPinForm" onsubmit="verifyAdminPin(event)" novalidate class="space-y-4 text-right">
+                <div>
+                    <label for="adminPinInput" class="block text-xs font-bold text-gray-700 mb-1.5 text-center">الرمز السري *</label>
+                    <input
+                        type="password"
+                        id="adminPinInput"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        oninput="clearPinError()"
+                        placeholder="أدخلي الرمز السري"
+                        class="w-full text-center tracking-[0.35em] text-lg font-extrabold px-4 py-3.5 rounded-2xl bg-blush-50 border border-blush-200 focus:border-roseDark focus:bg-white focus:outline-none text-roseDark-dark"
+                    >
+                    <p id="adminPinError" class="hidden text-xs text-red-500 font-bold mt-1.5 text-center"></p>
+                </div>
+
+                <div class="flex items-center gap-2.5 pt-1">
+                    <button type="button" onclick="closeModal('adminPinModal')" class="flex-1 py-3 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark font-bold text-sm transition-colors">إلغاء</button>
+                    <button type="button" id="adminPinSubmitBtn" onclick="submitAdminPinFromButton()" class="flex-1 py-3 rounded-xl rose-gradient text-white font-bold text-sm shadow-soft hover:opacity-95 transition-all cursor-pointer">
+                        <span>دخول</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. لوحة إدارة التاجر المتكاملة (Admin Dashboard Modal) -->
+    <div id="adminDashboardModal" class="fixed inset-0 z-[70] hidden bg-cream overflow-y-auto">
+        <!-- شريط علوي للإدارة -->
+        <div class="sticky top-0 z-20 rose-gradient text-white px-4 sm:px-8 py-4 shadow-md border-b border-gold/30">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center text-gold-light border border-gold/40">
+                        <i class="fa-solid fa-crown"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-bold text-lg leading-tight">لوحة تحكم التاجر - Sugar-qamar</h2>
+                        <p id="cloudStatusIndicator" class="text-xs text-blush-100">التخزين المحلي نشط على الجهاز</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="lockAndExitAdminDashboard()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-lock text-xs"></i>
+                        <span>قفل الجلسة</span>
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl bg-white text-roseDark-dark font-bold text-xs sm:text-sm hover:bg-blush-50 transition-colors flex items-center gap-1.5 shadow-xs">
+                        <i class="fa-solid fa-store"></i>
+                        <span>العودة للمتجر</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-6 space-y-6">
+            <!-- تبويبات لوحة الإدارة الأربعة -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 bg-white p-2 rounded-2xl border border-blush-200 shadow-sm">
+                <button type="button" onclick="switchAdminTab('add-edit')" id="adminTabBtn-add-edit" class="admin-tab-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all rose-gradient text-white flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-plus-circle"></i>
+                    <span id="adminAddTabText">إضافة / تعديل كيك</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('manage-cakes')" id="adminTabBtn-manage-cakes" class="admin-tab-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-700 hover:bg-blush-50 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <span>إدارة الكيكات (<span id="adminCakesTabCount">0</span>)</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('reviews')" id="adminTabBtn-reviews" class="admin-tab-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-700 hover:bg-blush-50 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-star"></i>
+                    <span>إدارة التقييمات (<span id="adminReviewsTabCount">0</span>)</span>
+                </button>
+                <button type="button" onclick="switchAdminTab('settings')" id="adminTabBtn-settings" class="admin-tab-btn px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-gray-700 hover:bg-blush-50 flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>إعدادات الإدارة</span>
+                </button>
+            </div>
+
+            <!-- التبويب 1: إضافة / تعديل كيك -->
+            <div id="adminPanel-add-edit" class="admin-tab-panel">
+                <div class="max-w-3xl mx-auto bg-white p-6 sm:p-8 rounded-3xl border border-blush-200 shadow-soft">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-blush-100">
+                        <div>
+                            <h3 id="productFormTitle" class="font-bold text-xl text-roseDark-dark">إضافة كيكة جديدة</h3>
+                            <p class="text-xs text-gray-500 mt-0.5">اكتبي اسم القسم بحرية وسيظهر تلقائياً في تبويبات المتجر</p>
+                        </div>
+                        <button type="button" id="cancelEditBtn" onclick="resetAdminProductForm()" class="hidden px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition-colors">
+                            <i class="fa-solid fa-xmark ml-1"></i> إلغاء التعديل
+                        </button>
+                    </div>
+
+                    <form id="adminProductForm" onsubmit="saveAdminProduct(event)" novalidate class="space-y-5">
+                        <input type="hidden" id="editProductId">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="prodName" class="block text-xs font-bold text-gray-700 mb-1.5">اسم الكيكة *</label>
+                                <input type="text" id="prodName" placeholder="مثال: كيكة الروز والفستق الفاخرة" class="w-full min-w-0 px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm focus:outline-none focus:border-roseDark focus:bg-white">
+                            </div>
+
+                            <div>
+                                <label for="prodCategory" class="block text-xs font-bold text-gray-700 mb-1.5">اسم القسم (كتابة حرة - يظهر تلقائياً) *</label>
+                                <input type="text" id="prodCategory" list="existingCategoriesList" placeholder="مثال: كيك المناسبات، ميني كيك..." class="w-full min-w-0 px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm focus:outline-none focus:border-roseDark focus:bg-white">
+                                <datalist id="existingCategoriesList"></datalist>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="prodDesc" class="block text-xs font-bold text-gray-700 mb-1.5">الوصف والمكونات *</label>
+                            <textarea id="prodDesc" rows="3" placeholder="اكتبي النكهات والحشوات والمكونات..." class="w-full min-w-0 px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm focus:outline-none focus:border-roseDark focus:bg-white"></textarea>
+                        </div>
+
+                        <!-- إدارة الأحجام والأسعار الديناميكية -->
+                        <div class="bg-blush-50/70 p-4 rounded-2xl border border-blush-200 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-xs font-bold text-roseDark-dark">الأحجام والأسعار (ر.ي) *</label>
+                                <button type="button" onclick="addSizeRow()" class="text-xs rose-gradient text-white px-3 py-1.5 rounded-xl font-bold hover:opacity-95 shadow-2xs flex items-center gap-1">
+                                    <i class="fa-solid fa-plus"></i>
+                                    <span>إضافة حجم</span>
+                                </button>
+                            </div>
+                            <div id="adminSizesContainer" class="space-y-2.5">
+                                <!-- صفوف الأحجام -->
+                            </div>
+                        </div>
+
+                        <!-- صورة الكيكة مع الضغط التلقائي والمعاينة وزر المسح -->
+                        <div class="bg-blush-50/50 p-4 rounded-2xl border border-blush-200 space-y-3">
+                            <label class="block text-xs font-bold text-gray-700">صورة الكيكة (ضغط تلقائي عبر المتصفح)</label>
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                                <label class="cursor-pointer px-4 py-2.5 rounded-xl bg-white hover:bg-blush-100 text-roseDark-dark border border-blush-200 text-xs font-bold transition-colors text-center shrink-0">
+                                    <i class="fa-solid fa-camera text-gold-dark ml-1.5"></i>
+                                    <span>اختيار صورة وضغطها</span>
+                                    <input type="file" id="prodImageFile" accept="image/*" onchange="handleAdminImageUpload(event)" class="hidden">
+                                </label>
+                                <input type="text" id="prodImageUrl" oninput="handleImageUrlInput()" placeholder="أو الصقي رابط صورة مباشرة (اختياري)..." class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-xs focus:outline-none focus:border-roseDark">
+                            </div>
+
+                            <div id="adminImagePreviewBox" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-blush-200/70">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <img id="adminImagePreview" src="" alt="معاينة صورة الكيكة" class="w-20 h-20 rounded-xl object-cover border-2 border-gold shadow-xs shrink-0">
+                                    <div class="min-w-0">
+                                        <p class="text-xs font-bold text-roseDark-dark">معاينة الصورة جاهزة</p>
+                                        <p id="adminImageMeta" class="text-[11px] text-gray-500 truncate">تم تجهيز الصورة</p>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="clearAdminImage()" class="px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold shrink-0 flex items-center gap-1 transition-colors">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                    <span>مسح الصورة</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- خيار الأكثر طلباً والتقييم الافتراضي -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                            <label class="flex items-center gap-2.5 cursor-pointer text-xs sm:text-sm font-bold text-roseDark-dark select-none">
+                                <input type="checkbox" id="prodBestseller" class="w-4 h-4 accent-roseDark rounded">
+                                <span>تمييز كـ "الأكثر طلباً"</span>
+                            </label>
+                            <div class="flex items-center gap-2">
+                                <label for="prodRating" class="text-xs font-bold text-gray-600">تقييم الصنف:</label>
+                                <input type="number" id="prodRating" step="0.1" min="1" max="5" value="4.9" class="w-20 px-2.5 py-1.5 rounded-xl border border-blush-200 bg-blush-50/60 text-xs font-bold text-center">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                            <button type="submit" class="flex-1 py-4 px-6 rounded-2xl rose-gradient text-white font-bold text-sm shadow-soft hover:opacity-95 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span id="saveProductSubmitText">حفظ الكيكة في المتجر</span>
+                            </button>
+                            <button type="button" onclick="resetAdminProductForm()" class="py-4 px-5 rounded-2xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark font-bold text-sm border border-blush-200 transition-colors">
+                                تفريغ الحقول
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- التبويب 2: إدارة الكيكات -->
+            <div id="adminPanel-manage-cakes" class="admin-tab-panel hidden space-y-4">
+                <div class="bg-white p-5 rounded-3xl border border-blush-200 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-lg text-roseDark-dark">الكيكات المضافة حالياً (<span id="adminProductsCount">0</span>)</h3>
+                        <p class="text-xs text-gray-500">يمكنك تعديل أي كيكة أو حذفها فوراً من القائمة</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="switchAdminTab('add-edit'); resetAdminProductForm();" class="px-4 py-2.5 rounded-xl rose-gradient text-white text-xs font-bold shadow-soft hover:opacity-95 flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>إضافة كيكة</span>
+                        </button>
+                        <button type="button" onclick="clearAllProducts()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition-colors flex items-center gap-1.5">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>حذف جميع الكيكات</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="adminProductsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- بطاقات الأصناف في الإدارة -->
+                </div>
+            </div>
+
+            <!-- التبويب 3: إدارة التقييمات -->
+            <div id="adminPanel-reviews" class="admin-tab-panel hidden space-y-4">
+                <div class="bg-white p-5 rounded-3xl border border-blush-200 flex flex-wrap items-center justify-between gap-4 shadow-xs">
+                    <div>
+                        <h3 class="font-bold text-lg text-roseDark-dark">إدارة آراء وتقييمات العملاء (<span id="adminReviewsCountBadge">0</span>)</h3>
+                        <p class="text-xs text-gray-500">حذف أي تقييم يحدّث المتوسط والعدد فوراً في واجهة المتجر</p>
+                    </div>
+                    <button type="button" onclick="clearAllReviews()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold transition-colors flex items-center gap-1.5">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>حذف جميع التقييمات</span>
+                    </button>
+                </div>
+
+                <div id="adminReviewsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- بطاقات التقييمات في الإدارة -->
+                </div>
+            </div>
+
+            <!-- التبويب 4: إعدادات الإدارة -->
+            <div id="adminPanel-settings" class="admin-tab-panel hidden space-y-6">
+                <!-- ملاحظة واضحة حول التخزين المحلي والربط السحابي الاختياري -->
+                <div class="bg-blush-50 border border-gold/40 rounded-3xl p-5 sm:p-6 space-y-2">
+                    <div class="flex items-center gap-2 text-roseDark-dark font-bold text-base">
+                        <i class="fa-solid fa-circle-info text-gold-dark text-lg"></i>
+                        <span>ملاحظة حول حفظ البيانات والربط السحابي</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+                        يعمل المتجر افتراضياً عبر <strong>التخزين المحلي (LocalStorage)</strong> على متصفح جهازك لحفظ الكيكات والتقييمات والرمز السري والطلبات فوراً دون تعقيد. أما <strong>الربط السحابي عبر Supabase</strong> فهو ميزة اختيارية تتيح مزامنة الكيكات لتظهر لجميع الزبائن على نفس الرابط إذا رغبتِ بربط قاعدة بيانات سحابية لاحقاً.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- تغيير الرمز السري للإدارة -->
+                    <div class="bg-white p-6 rounded-3xl border border-blush-200 shadow-soft space-y-4">
+                        <h3 class="font-bold text-base text-roseDark-dark flex items-center gap-2">
+                            <i class="fa-solid fa-key text-gold-dark"></i> تغيير الرمز السري للإدارة
+                        </h3>
+                        <p class="text-xs text-gray-500">الرمز الافتراضي هو <span class="font-bold text-roseDark-dark">10122008</span> ويمكنك تغييره في أي وقت.</p>
+                        <form id="changePinForm" onsubmit="changeAdminPin(event)" novalidate class="space-y-3">
+                            <div>
+                                <label for="newAdminPinInput" class="block text-xs font-bold text-gray-700 mb-1">الرمز السري الجديد *</label>
+                                <input type="password" id="newAdminPinInput" inputmode="numeric" placeholder="أدخلي رمزاً جديداً (4 أرقام فأكثر)" class="w-full px-4 py-3 rounded-xl bg-blush-50/70 border border-blush-200 text-sm font-bold focus:outline-none focus:border-roseDark">
+                            </div>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button type="submit" class="px-5 py-3 rounded-xl rose-gradient text-white font-bold text-xs sm:text-sm shadow-soft hover:opacity-95">
+                                    حفظ الرمز الجديد
+                                </button>
+                                <button type="button" onclick="resetDefaultAdminPin()" class="px-4 py-3 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark font-bold text-xs border border-blush-200">
+                                    استعادة الافتراضي (10122008)
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- إعدادات الربط السحابي الاختياري (Supabase) -->
+                    <div class="bg-white p-6 rounded-3xl border border-blush-200 shadow-soft space-y-4">
+                        <h3 class="font-bold text-base text-roseDark-dark flex items-center gap-2">
+                            <i class="fa-solid fa-cloud text-gold-dark"></i> الربط السحابي الاختياري (Supabase)
+                        </h3>
+                        <div class="space-y-3">
+                            <div>
+                                <label for="sbUrlInput" class="block text-xs font-bold text-gray-700 mb-1">Supabase Project URL</label>
+                                <input type="url" id="sbUrlInput" placeholder="https://xxxx.supabase.co" class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/70 border border-blush-200 text-xs focus:outline-none focus:border-roseDark">
+                            </div>
+                            <div>
+                                <label for="sbKeyInput" class="block text-xs font-bold text-gray-700 mb-1">Supabase Anon Key</label>
+                                <input type="password" id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIs..." class="w-full px-3.5 py-2.5 rounded-xl bg-blush-50/70 border border-blush-200 text-xs focus:outline-none focus:border-roseDark">
+                            </div>
+                            <div class="flex flex-wrap gap-2 pt-1">
+                                <button type="button" onclick="saveSupabaseConfig()" class="px-4 py-2.5 rounded-xl rose-gradient text-white text-xs font-bold hover:opacity-95">
+                                    حفظ الربط
+                                </button>
+                                <button type="button" onclick="pushLocalProductsToCloud()" class="px-4 py-2.5 rounded-xl bg-gold/20 text-gold-dark text-xs font-bold hover:bg-gold/30">
+                                    رفع الكيكات للسحابة
+                                </button>
+                                <button type="button" onclick="syncFromCloud(true)" class="px-4 py-2.5 rounded-xl bg-blush-100 text-roseDark-dark text-xs font-bold hover:bg-blush-200">
+                                    مزامنة من السحابة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- خيارات إعادة الضبط وتصفير البيانات -->
+                <div class="bg-white p-6 rounded-3xl border border-red-200/80 shadow-xs space-y-3">
+                    <h3 class="font-bold text-base text-red-600 flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-left"></i> خيارات إعادة الضبط وتصفير البيانات
+                    </h3>
+                    <p class="text-xs text-gray-600">يمكنك مسح بيانات السلة أو سجل الطلبات أو تصفير كافة بيانات التخزين المحلي على هذا الجهاز.</p>
+                    <div class="flex flex-wrap gap-2.5 pt-1">
+                        <button type="button" onclick="clearLocalOrdersHistory()" class="px-4 py-2.5 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark border border-blush-200 text-xs font-bold">
+                            مسح سجل الطلبات المحلي
+                        </button>
+                        <button type="button" onclick="clearLocalCartOnly()" class="px-4 py-2.5 rounded-xl bg-blush-50 hover:bg-blush-100 text-roseDark-dark border border-blush-200 text-xs font-bold">
+                            تفريغ السلة الحالية
+                        </button>
+                        <button type="button" onclick="resetAllStoreData()" class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 text-xs font-bold">
+                            تصفير جميع بيانات المتجر بالكامل
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- حاوية الإشعارات العائمة (Toast) -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-[80] flex flex-col gap-2.5 pointer-events-none max-w-sm"></div>
+
+    <script>
+        // ==========================================
+        // الإعدادات الثابتة والحالة العامة للتطبيق
+        // ==========================================
+        const WHATSAPP_NUMBER = "967770368381";
+        const DEFAULT_PIN = "10122008";
+
+        // قائمة افتراضية فارغة لتبدأ بإضافة كيكاتك من لوحة الإدارة
+        const DEFAULT_PRODUCTS = [];
+
+        // قائمة افتراضية للتقييمات
+        const DEFAULT_REVIEWS = [
+            {
+                id: "rev-1",
+                name: "نورة القحطاني",
+                rating: 5,
+                comment: "كيكة ولا أروع! الطراوة والنكهة متوازنة جداً والتغليف أنيق والطلب كان جاهزاً في وقت استلامي بالضبط.",
+                date: "منذ يومين"
+            },
+            {
+                id: "rev-2",
+                name: "شهد العتيبي",
+                rating: 5,
+                comment: "طلبت كيكة لمناسبة عائلية وطلعت أجمل مما تخيلت، شكراً Sugar-qamar على الذوق والإتقان.",
+                date: "منذ 4 أيام"
+            },
+            {
+                id: "rev-3",
+                name: "دانة الحربي",
+                rating: 5,
+                comment: "المكونات واضحة أنها طازجة وفاخرة، الكل سألني عنها في العزيمة، أكيد مو آخر تعامل.",
+                date: "منذ أسبوع"
+            }
+        ];
+
+        // تحميل البيانات من LocalStorage مع معالجة الأخطاء
+        function safeReadJson(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed !== null && parsed !== undefined ? parsed : fallback;
+            } catch (e) {
+                console.warn("Error reading localStorage key:", key, e);
+                return fallback;
+            }
+        }
+
+        let products = safeReadJson("sq_products", DEFAULT_PRODUCTS);
+        if (!Array.isArray(products)) products = [];
+
+        let reviews = safeReadJson("sq_reviews", DEFAULT_REVIEWS);
+        if (!Array.isArray(reviews)) reviews = [...DEFAULT_REVIEWS];
+
+        let cart = safeReadJson("sq_cart", []);
+        if (!Array.isArray(cart)) cart = [];
+
+        let favorites = safeReadJson("sq_favorites", []);
+        if (!Array.isArray(favorites)) favorites = [];
+
+        let myOrders = safeReadJson("sq_orders", []);
+        if (!Array.isArray(myOrders)) myOrders = [];
+
+        let activeCategory = "الكل";
+        let currentModalProduct = null;
+        let currentModalSizeIndex = 0;
+        let currentModalQty = 1;
+        let adminUploadedImageBase64 = "";
+        let supabaseClient = null;
+        let isAdminAuthenticated = false;
+
+        // ==========================================
+        // التهيئة عند تحميل الصفحة
+        // ==========================================
+        document.addEventListener("DOMContentLoaded", () => {
+            const yearEl = document.getElementById("currentYear");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            initSupabase();
+            renderCategoryTabs();
+            renderProducts();
+            renderReviews();
+            updateBadges();
+            selectStarRating(5);
+            syncFromCloud(false);
+        });
+
+        // ==========================================
+        // أدوات مساعدة عامة (تنسيق العملة، الإشعارات، ضغط الصور)
+        // ==========================================
+        function formatPrice(amount) {
+            const num = Number(amount) || 0;
+            return num.toLocaleString("en-US") + " ر.ي";
+        }
+
+        function escapeHtml(text) {
+            return String(text || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toastContainer");
+            if (!container) return;
+            const toast = document.createElement("div");
+
+            const bgClass = type === "error"
+                ? "bg-red-600 text-white"
+                : type === "info"
+                ? "bg-roseDark-dark text-white"
+                : "bg-white text-roseDark-dark border-2 border-gold";
+
+            const iconClass = type === "error"
+                ? "fa-circle-exclamation text-white"
+                : type === "info"
+                ? "fa-circle-info text-gold-light"
+                : "fa-circle-check text-gold-dark";
+
+            toast.className = `${bgClass} px-4 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 text-xs sm:text-sm font-bold pointer-events-auto transition-all duration-300`;
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-lg shrink-0"></i>
+                <span>${escapeHtml(message)}</span>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(10px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function handleBackdropClose(event, modalId) {
+            if (event.target && event.target.id === modalId) {
+                closeModal(modalId);
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // ضغط الصور تلقائياً عبر Canvas لتقليل الحجم وتسريع التحميل
+        function compressImageFile(file, maxWidth = 800, quality = 0.72) {
+            return new Promise((resolve, reject) => {
+                if (!file || !file.type || !file.type.startsWith("image/")) {
+                    reject(new Error("الملف المختار ليس صورة"));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        const compressedBase64 = canvas.toDataURL("image/jpeg", quality);
+                        resolve({
+                            dataUrl: compressedBase64,
+                            width,
+                            height
+                        });
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // ==========================================
+        // عرض المنتجات والأقسام والبحث والترتيب والمفضلة
+        // ==========================================
+        function saveProductsLocal() {
+            try {
+                localStorage.setItem("sq_products", JSON.stringify(products));
+            } catch (e) {
+                showToast("تنبيه: مساحة التخزين المحلية ممتلئة، جرّبي صورة أصغر", "error");
+            }
+        }
+
+        function getCategories() {
+            const set = new Set(products.map(p => p.category).filter(Boolean));
+            return ["الكل", ...Array.from(set)];
+        }
+
+        function renderCategoryTabs() {
+            const container = document.getElementById("categoryTabs");
+            if (!container) return;
+            const categories = getCategories();
+
+            if (!categories.includes(activeCategory)) {
+                activeCategory = "الكل";
+            }
+
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                const activeClasses = isActive
+                    ? "rose-gradient text-white shadow-sm"
+                    : "bg-blush-50 text-roseDark-dark hover:bg-blush-100 border border-blush-200/70";
+                return `
+                    <button
+                        type="button"
+                        onclick="selectCategory('${escapeHtml(cat)}')"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${activeClasses}"
+                    >
+                        ${escapeHtml(cat)}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        function filterByFavorites() {
+            activeCategory = "المفضلة";
+            const container = document.getElementById("categoryTabs");
+            const categories = getCategories();
+            const allCats = [...categories, "المفضلة"];
+
+            container.innerHTML = allCats.map(cat => {
+                const isActive = activeCategory === cat;
+                const activeClasses = isActive
+                    ? "gold-gradient text-white shadow-sm"
+                    : "bg-blush-50 text-roseDark-dark hover:bg-blush-100 border border-blush-200/70";
+                return `
+                    <button
+                        type="button"
+                        onclick="${cat === 'المفضلة' ? 'filterByFavorites()' : `selectCategory('${escapeHtml(cat)}')`}"
+                        class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${activeClasses}"
+                    >
+                        ${cat === 'المفضلة' ? '<i class="fa-solid fa-heart ml-1"></i> المفضلة' : escapeHtml(cat)}
+                    </button>
+                `;
+            }).join("");
+
+            renderProducts();
+            document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function resetFilters() {
+            activeCategory = "الكل";
+            const searchEl = document.getElementById("searchInput");
+            const sortEl = document.getElementById("sortSelect");
+            if (searchEl) searchEl.value = "";
+            if (sortEl) sortEl.value = "popular";
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        function getMinPrice(product) {
+            if (!product.sizes || product.sizes.length === 0) return 0;
+            return Math.min(...product.sizes.map(s => Number(s.price) || 0));
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            const emptyState = document.getElementById("emptyProductsState");
+            const emptyTitle = document.getElementById("emptyStateTitle");
+            const emptyDesc = document.getElementById("emptyStateDesc");
+            const emptyResetBtn = document.getElementById("emptyResetBtn");
+            if (!grid || !emptyState) return;
+
+            const searchQuery = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+            const sortBy = document.getElementById("sortSelect")?.value || "popular";
+
+            let filtered = products.filter(p => {
+                const matchesCategory =
+                    activeCategory === "الكل" ||
+                    (activeCategory === "المفضلة" && favorites.includes(p.id)) ||
+                    p.category === activeCategory;
+
+                const matchesSearch =
+                    !searchQuery ||
+                    (p.name || "").toLowerCase().includes(searchQuery) ||
+                    (p.description || "").toLowerCase().includes(searchQuery) ||
+                    (p.category || "").toLowerCase().includes(searchQuery);
+
+                return matchesCategory && matchesSearch;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortBy === "price-asc") return getMinPrice(a) - getMinPrice(b);
+                if (sortBy === "price-desc") return getMinPrice(b) - getMinPrice(a);
+                if (sortBy === "rating") return (b.rating || 0) - (a.rating || 0);
+                return (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0);
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+
+                if (products.length === 0) {
+                    emptyTitle.textContent = "تشكيلتنا تُحضّر بكل حب..";
+                    emptyDesc.textContent = "ترقبوا إضافة أصنافنا الجديدة قريباً، أو يمكن للتاجر إضافة الكيكات من لوحة الإدارة.";
+                    emptyResetBtn.classList.add("hidden");
+                } else {
+                    emptyTitle.textContent = "لم نجد كيكات مطابقة لبحثك";
+                    emptyDesc.textContent = "جرّبي البحث بكلمة أخرى أو استعراض جميع الأقسام.";
+                    emptyResetBtn.classList.remove("hidden");
+                }
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(product => {
+                const isFav = favorites.includes(product.id);
+                const minPrice = getMinPrice(product);
+                const imgSrc = product.image || "https://placehold.co/600x450/FDF2F6/D97E99?text=Sugar-qamar";
+
+                return `
+                    <div class="bg-white rounded-3xl border border-blush-200/80 shadow-soft hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden flex flex-col group">
+                        <div class="relative h-56 bg-blush-50 overflow-hidden">
+                            <img
+                                src="${escapeHtml(imgSrc)}"
+                                onerror="this.onerror=null;this.src='https://placehold.co/600x450/FDF2F6/D97E99?text=Sugar-qamar';"
+                                alt="${escapeHtml(product.name)}"
+                                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 cursor-pointer"
+                                onclick="openProductModal('${escapeHtml(product.id)}')"
+                            >
+                            <div class="absolute top-3 right-3 flex flex-col gap-1.5">
+                                <span class="px-3 py-1 rounded-full bg-white/95 text-roseDark-dark text-[11px] font-extrabold shadow-xs">
+                                    ${escapeHtml(product.category)}
+                                </span>
+                                ${product.bestseller ? '<span class="px-3 py-1 rounded-full gold-gradient text-white text-[11px] font-extrabold shadow-xs"><i class="fa-solid fa-fire ml-1"></i>الأكثر طلباً</span>' : ''}
+                            </div>
+
+                            <button
+                                type="button"
+                                onclick="toggleFavorite('${escapeHtml(product.id)}')"
+                                class="absolute top-3 left-3 w-9 h-9 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-sm transition-transform active:scale-90"
+                                title="حفظ في المفضلة"
+                            >
+                                <i class="${isFav ? 'fa-solid text-roseDark-dark' : 'fa-regular text-gray-400'} fa-heart text-base"></i>
+                            </button>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <h3 onclick="openProductModal('${escapeHtml(product.id)}')" class="font-bold text-base sm:text-lg text-roseDark-dark hover:text-roseDark cursor-pointer line-clamp-1">
+                                        ${escapeHtml(product.name)}
+                                    </h3>
+                                    <div class="flex items-center gap-1 text-xs font-bold text-gold-dark bg-gold/15 px-2 py-1 rounded-lg shrink-0">
+                                        <i class="fa-solid fa-star text-gold"></i>
+                                        <span>${escapeHtml(String(product.rating || 4.9))}</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1.5 line-clamp-2 leading-relaxed">
+                                    ${escapeHtml(product.description)}
+                                </p>
+                            </div>
+
+                            <div class="pt-3 border-t border-blush-100 flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[11px] text-gray-400 block">يبدأ من</span>
+                                    <span class="text-base sm:text-lg font-extrabold text-roseDark-dark">${formatPrice(minPrice)}</span>
+                                </div>
+                                <button
+                                    type="button"
+                                    onclick="openProductModal('${escapeHtml(product.id)}')"
+                                    class="px-4 py-2.5 rounded-xl rose-gradient text-white text-xs font-bold shadow-xs hover:opacity-95 transition-all flex items-center gap-1.5"
+                                >
+                                    <span>اختيار وتخصيص</span>
+                                    <i class="fa-solid fa-arrow-left text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function toggleFavorite(productId) {
+            const idx = favorites.indexOf(productId);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast("تمت إزالة الصنف من المفضلة", "info");
+            } else {
+                favorites.push(productId);
+                showToast("تمت إضافة الصنف إلى المفضلة ♥");
+            }
+            localStorage.setItem("sq_favorites", JSON.stringify(favorites));
+            updateBadges();
+            renderProducts();
+        }
+
+        // ==========================================
+        // نافذة تخصيص الكيكة الجاهزة
+        // ==========================================
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentModalProduct = product;
+            currentModalSizeIndex = 0;
+            currentModalQty = 1;
+
+            document.getElementById("modalProductImg").src = product.image || "https://placehold.co/600x450/FDF2F6/D97E99?text=Sugar-qamar";
+            document.getElementById("modalProductTitle").textContent = product.name;
+            document.getElementById("modalProductDesc").textContent = product.description;
+            document.getElementById("modalProductCategory").textContent = product.category;
+            document.getElementById("modalProductRating").textContent = product.rating || "4.9";
+            document.getElementById("modalGiftText").value = "";
+            document.getElementById("modalQtyDisplay").textContent = "1";
+
+            renderModalSizes();
+            updateModalTotal();
+
+            const modal = document.getElementById("productModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeProductModal() {
+            closeModal("productModal");
+            currentModalProduct = null;
+        }
+
+        function renderModalSizes() {
+            const container = document.getElementById("modalSizeOptions");
+            if (!currentModalProduct || !container) return;
+
+            container.innerHTML = currentModalProduct.sizes.map((size, index) => {
+                const selected = index === currentModalSizeIndex;
+                return `
+                    <button
+                        type="button"
+                        onclick="selectModalSize(${index})"
+                        class="p-3.5 rounded-2xl border text-right transition-all flex items-center justify-between ${
+                            selected
+                                ? "border-roseDark bg-blush-100/80 ring-2 ring-roseDark/20"
+                                : "border-blush-200 bg-white hover:bg-blush-50/50"
+                        }"
+                    >
+                        <span class="font-bold text-sm text-roseDark-dark">${escapeHtml(size.name)}</span>
+                        <span class="font-extrabold text-sm text-gold-dark">${formatPrice(size.price)}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function selectModalSize(index) {
+            currentModalSizeIndex = index;
+            renderModalSizes();
+            updateModalTotal();
+        }
+
+        function changeModalQty(delta) {
+            currentModalQty = Math.max(1, currentModalQty + delta);
+            document.getElementById("modalQtyDisplay").textContent = currentModalQty;
+            updateModalTotal();
+        }
+
+        function updateModalTotal() {
+            if (!currentModalProduct) return;
+            const sizeObj = currentModalProduct.sizes[currentModalSizeIndex] || { price: 0 };
+            const total = (Number(sizeObj.price) || 0) * currentModalQty;
+            document.getElementById("modalTotalPrice").textContent = formatPrice(total);
+        }
+
+        function addConfiguredProductToCart(goToCartImmediately) {
+            if (!currentModalProduct) return;
+            const sizeObj = currentModalProduct.sizes[currentModalSizeIndex] || { name: "قياسي", price: 0 };
+            const giftText = document.getElementById("modalGiftText").value.trim();
+
+            cart.push({
+                cartId: "item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+                productId: currentModalProduct.id,
+                name: currentModalProduct.name,
+                sizeName: sizeObj.name,
+                unitPrice: Number(sizeObj.price) || 0,
+                qty: currentModalQty,
+                giftText,
+                image: currentModalProduct.image
+            });
+
+            saveCart();
+            closeProductModal();
+
+            if (goToCartImmediately) {
+                toggleCart(true);
+            } else {
+                showToast("تمت إضافة الكيكة إلى السلة بنجاح!");
+            }
+        }
+
+        // ==========================================
+        // السلة وإرسال الطلب عبر الواتساب (استلام شخصي فقط)
+        // ==========================================
+        function toggleCart(open) {
+            const drawer = document.getElementById("cartDrawer");
+            if (!drawer) return;
+            if (open) {
+                drawer.classList.remove("hidden");
+                updateCartUI();
+            } else {
+                drawer.classList.add("hidden");
+            }
+        }
+
+        function saveCart() {
+            localStorage.setItem("sq_cart", JSON.stringify(cart));
+            updateBadges();
+            updateCartUI();
+        }
+
+        function updateBadges() {
+            const totalItems = cart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+            const cartBadge = document.getElementById("cartCountBadge");
+            const favBadge = document.getElementById("favCountBadge");
+            const ordersBadge = document.getElementById("myOrdersBadge");
+
+            if (cartBadge) cartBadge.textContent = totalItems;
+            if (favBadge) favBadge.textContent = favorites.length;
+
+            if (ordersBadge) {
+                if (myOrders.length > 0) {
+                    ordersBadge.textContent = myOrders.length;
+                    ordersBadge.classList.remove("hidden");
+                } else {
+                    ordersBadge.classList.add("hidden");
+                }
+            }
+        }
+
+        function changeCartItemQty(cartId, delta) {
+            const item = cart.find(i => i.cartId === cartId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.cartId !== cartId);
+            }
+            saveCart();
+        }
+
+        function removeCartItem(cartId) {
+            cart = cart.filter(i => i.cartId !== cartId);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById("cartItemsList");
+            const checkoutSection = document.getElementById("checkoutDetailsSection");
+            const footer = document.getElementById("cartFooter");
+            if (!list || !checkoutSection || !footer) return;
+
+            if (cart.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-blush-100 text-roseDark flex items-center justify-center text-2xl mx-auto mb-3">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <h4 class="font-bold text-roseDark">سلتك فارغة حالياً</h4>
+                        <p class="text-xs text-gray-500 mt-1">تصفحي تشكيلة الكيك وأضيفي ما يعجبك</p>
+                    </div>
+                `;
+                checkoutSection.classList.add("hidden");
+                footer.classList.add("hidden");
+                return;
+            }
+
+            checkoutSection.classList.remove("hidden");
+            footer.classList.remove("hidden");
+
+            list.innerHTML = cart.map(item => `
+                <div class="bg-white p-3.5 rounded-2xl border border-blush-100 shadow-xs flex gap-3">
+                    <img src="${escapeHtml(item.image || 'https://placehold.co/150x150/FDF2F6/D97E99?text=Cake')}" alt="${escapeHtml(item.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blush-50">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="font-bold text-sm text-roseDark-dark truncate">${escapeHtml(item.name)}</h4>
+                            <button type="button" onclick="removeCartItem('${escapeHtml(item.cartId)}')" class="text-gray-400 hover:text-red-500 text-xs">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-0.5">الحجم: ${escapeHtml(item.sizeName)}</p>
+                        ${item.giftText ? `<p class="text-[11px] text-roseDark-dark mt-0.5 truncate"><i class="fa-solid fa-pen-nib text-gold-dark ml-1"></i>"${escapeHtml(item.giftText)}"</p>` : ''}
+
+                        <div class="flex items-center justify-between mt-2.5">
+                            <span class="text-xs font-extrabold text-roseDark-dark">
+                                ${formatPrice((Number(item.unitPrice) || 0) * (Number(item.qty) || 1))}
+                            </span>
+                            <div class="flex items-center gap-2 bg-blush-50 rounded-lg px-1.5 py-0.5 border border-blush-200">
+                                <button type="button" onclick="changeCartItemQty('${escapeHtml(item.cartId)}', -1)" class="text-roseDark-dark font-bold px-1.5">-</button>
+                                <span class="text-xs font-extrabold">${item.qty}</span>
+                                <button type="button" onclick="changeCartItemQty('${escapeHtml(item.cartId)}', 1)" class="text-roseDark-dark font-bold px-1.5">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+
+            const itemsTotal = cart.reduce((sum, item) => sum + ((Number(item.unitPrice) || 0) * (Number(item.qty) || 1)), 0);
+            const totalBox = document.getElementById("simpleTotalBox");
+            if (totalBox) {
+                totalBox.classList.remove("hidden");
+                document.getElementById("summaryTotal").textContent = formatPrice(itemsTotal);
+            }
+        }
+
+        async function checkoutViaWhatsApp() {
+            const name = (document.getElementById("custName")?.value || "").trim();
+            const phone = (document.getElementById("custPhone")?.value || "").trim();
+            const deliveryDate = (document.getElementById("custDate")?.value || "").trim();
+            const deliveryTime = (document.getElementById("custTime")?.value || "").trim();
+
+            if (!name || !deliveryDate || !deliveryTime) {
+                showToast("يرجى إدخال اسم العميل وتاريخ ووقت الاستلام المطلوب", "error");
+                return;
+            }
+
+            const itemsTotal = cart.reduce((sum, item) => sum + ((Number(item.unitPrice) || 0) * (Number(item.qty) || 1)), 0);
+            const orderId = "SQ-" + Math.floor(100000 + Math.random() * 900000);
+
+            const newOrder = {
+                id: orderId,
+                date: new Date().toLocaleString("ar-YE"),
+                customer: {
+                    name,
+                    phone: phone || "غير محدد",
+                    pickupMode: "استلام شخصي",
+                    deliveryDate,
+                    deliveryTime: `${deliveryDate} - ${deliveryTime}`
+                },
+                items: JSON.parse(JSON.stringify(cart)),
+                total: itemsTotal,
+                status: "قيد المراجعة"
+            };
+
+            myOrders.unshift(newOrder);
+            localStorage.setItem("sq_orders", JSON.stringify(myOrders));
+            updateBadges();
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from("orders").insert({ id: newOrder.id, data: newOrder });
+                } catch (e) {
+                    console.warn("Cloud order sync skipped", e);
+                }
+            }
+
+            let msg = `🌸 *طلب جديد (استلام شخصي) - Sugar-qamar* 🌸\n`;
+            msg += `*رقم الطلب:* #${orderId}\n`;
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `👤 *اسم العميل:* ${name}\n`;
+            if (phone) msg += `📱 *رقم الجوال:* ${phone}\n`;
+            msg += `🏠 *طريقة الطلب:* استلام شخصي\n`;
+            msg += `📅 *تاريخ الاستلام المطلوب:* ${deliveryDate}\n`;
+            msg += `⏰ *وقت الاستلام (متى يبغاه):* ${deliveryTime}\n`;
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `🎂 *تفاصيل الطلب:*\n\n`;
+
+            cart.forEach((item, index) => {
+                msg += `${index + 1}. *${item.name}*\n`;
+                msg += `   • الحجم: ${item.sizeName}\n`;
+                msg += `   • الكمية: ${item.qty}\n`;
+                if (item.giftText) msg += `   • عبارة الإهداء: "${item.giftText}"\n`;
+                msg += `   • السعر: ${formatPrice((Number(item.unitPrice) || 0) * (Number(item.qty) || 1))}\n\n`;
+            });
+
+            msg += `━━━━━━━━━━━━━━━━━━\n`;
+            msg += `💰 *الإجمالي:* ${formatPrice(itemsTotal)}\n`;
+
+            cart = [];
+            saveCart();
+            toggleCart(false);
+
+            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, "_blank", "noopener,noreferrer");
+            showToast("تم تجهيز طلبك وتحويلك إلى الواتساب بنجاح!");
+        }
+
+        // ==========================================
+        // سجل طلباتي وآراء العملاء (1 إلى 5 نجوم)
+        // ==========================================
+        function openMyOrdersModal() {
+            const list = document.getElementById("myOrdersList");
+            if (!list) return;
+
+            if (myOrders.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-10">
+                        <i class="fa-solid fa-receipt text-4xl text-blush-200 mb-3"></i>
+                        <p class="font-bold text-roseDark">لا توجد طلبات مسجلة حتى الآن</p>
+                        <p class="text-xs text-gray-500 mt-1">عند إتمام أي طلب سيظهر هنا لمتابعته</p>
+                    </div>
+                `;
+            } else {
+                list.innerHTML = myOrders.map(order => `
+                    <div class="p-4 rounded-2xl bg-blush-50/60 border border-blush-200 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-roseDark-dark">#${escapeHtml(order.id)}</span>
+                            <span class="px-3 py-1 rounded-full bg-gold/20 text-gold-dark text-xs font-bold">${escapeHtml(order.status)}</span>
+                        </div>
+                        <p class="text-xs text-gray-500">${escapeHtml(order.date)}</p>
+                        <div class="text-xs text-gray-700 space-y-1 pt-2 border-t border-blush-100">
+                            ${(order.items || []).map(i => `<div>• ${escapeHtml(i.name)} (${escapeHtml(i.sizeName)}) × ${i.qty}</div>`).join("")}
+                        </div>
+                        <div class="flex flex-wrap justify-between items-center gap-2 pt-2 font-bold text-sm text-roseDark-dark">
+                            <span>الإجمالي: ${formatPrice(order.total)}</span>
+                            <span class="text-xs text-gray-600">موعد الاستلام: ${escapeHtml(order.customer?.deliveryTime || "")}</span>
+                        </div>
+                    </div>
+                `).join("");
+            }
+            const modal = document.getElementById("myOrdersModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        let selectedReviewRating = 5;
+        const RATING_DESCRIPTIONS = {
+            1: "1 من 5 نجوم — بحاجة لتحسين",
+            2: "2 من 5 نجوم — مقبول",
+            3: "3 من 5 نجوم — جيد",
+            4: "4 من 5 نجوم — رائع جداً",
+            5: "5 من 5 نجوم — ممتاز جداً"
+        };
+
+        function getRatingLabelText(val) {
+            const num = Math.min(5, Math.max(1, parseInt(val, 10) || 5));
+            return RATING_DESCRIPTIONS[num] || RATING_DESCRIPTIONS[5];
+        }
+
+        function paintStarButtons(activeCount, isPreview = false) {
+            const buttons = document.querySelectorAll("#starRatingSelector .star-btn");
+            buttons.forEach(btn => {
+                const starVal = parseInt(btn.getAttribute("data-star"), 10);
+                const icon = btn.querySelector("i");
+                const isLit = starVal <= activeCount;
+
+                if (isLit) {
+                    icon.className = "fa-solid fa-star text-gold";
+                    btn.classList.add("bg-gold/10", "border", "border-gold/30");
+                } else {
+                    icon.className = "fa-regular fa-star text-gray-300";
+                    btn.classList.remove("bg-gold/10", "border", "border-gold/30");
+                }
+
+                if (isPreview && isLit) {
+                    btn.classList.add("scale-105");
+                } else {
+                    btn.classList.remove("scale-105");
+                }
+            });
+
+            const labelEl = document.getElementById("revRatingLabel");
+            if (labelEl) {
+                labelEl.textContent = getRatingLabelText(activeCount);
+            }
+        }
+
+        function selectStarRating(ratingVal) {
+            const num = Math.min(5, Math.max(1, parseInt(ratingVal, 10) || 5));
+            selectedReviewRating = num;
+            document.getElementById("revRating").value = String(num);
+            clearReviewFieldError("revRatingError");
+            paintStarButtons(num, false);
+        }
+
+        function previewStarRating(ratingVal) {
+            const num = Math.min(5, Math.max(1, parseInt(ratingVal, 10) || 5));
+            paintStarButtons(num, true);
+        }
+
+        function resetStarHover() {
+            paintStarButtons(selectedReviewRating, false);
+        }
+
+        function clearReviewFieldError(errorId) {
+            const el = document.getElementById(errorId);
+            if (el) {
+                el.textContent = "";
+                el.classList.add("hidden");
+            }
+        }
+
+        function setReviewFieldError(errorId, message) {
+            const el = document.getElementById(errorId);
+            if (el) {
+                el.textContent = message;
+                el.classList.remove("hidden");
+            }
+        }
+
+        function updateRatingSummaryStats() {
+            const avgEl = document.getElementById("reviewsSummaryAvg");
+            const countEl = document.getElementById("reviewsSummaryCount");
+            const heroAvgEl = document.getElementById("heroRatingAvg");
+            const heroCountEl = document.getElementById("heroRatingCountText");
+
+            if (!Array.isArray(reviews) || reviews.length === 0) {
+                if (avgEl) avgEl.textContent = "5.0";
+                if (countEl) countEl.textContent = "بناءً على 0 تقييم";
+                if (heroAvgEl) heroAvgEl.textContent = "5.0";
+                if (heroCountEl) heroCountEl.textContent = "تقييم عملائنا";
+                return;
+            }
+
+            const totalStars = reviews.reduce((sum, r) => sum + (Number(r.rating) || 5), 0);
+            const avg = (totalStars / reviews.length).toFixed(1);
+            const count = reviews.length;
+
+            if (avgEl) avgEl.textContent = avg;
+            if (countEl) {
+                countEl.textContent = count === 1 ? "بناءً على تقييم واحد" : `بناءً على ${count} تقييمات`;
+            }
+            if (heroAvgEl) heroAvgEl.textContent = avg;
+            if (heroCountEl) {
+                heroCountEl.textContent = count === 1 ? "تقييم واحد" : `${count} تقييم عملائنا`;
+            }
+        }
+
+        function renderReviews() {
+            updateRatingSummaryStats();
+            const badge = document.getElementById("adminReviewsCountBadge");
+            const tabBadge = document.getElementById("adminReviewsTabCount");
+            if (badge) badge.textContent = reviews.length;
+            if (tabBadge) tabBadge.textContent = reviews.length;
+
+            const grid = document.getElementById("reviewsGrid");
+            if (!grid) return;
+
+            if (!reviews.length) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-blush-50/70 border border-blush-200 rounded-3xl p-10 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-white text-gold flex items-center justify-center text-2xl mx-auto shadow-xs border border-blush-200">
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <h3 class="font-bold text-base text-roseDark-dark">لا توجد تقييمات معروضة حالياً</h3>
+                        <p class="text-xs sm:text-sm text-gray-600 max-w-md mx-auto">كوني أول من يشارك تجربته مع Sugar-qamar بإضافة تقييم جديد.</p>
+                        <button type="button" onclick="openReviewModal()" class="mt-2 px-5 py-2.5 rounded-xl rose-gradient text-white text-xs sm:text-sm font-bold shadow-soft">
+                            أضيفي أول تقييم
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = reviews.map(rev => {
+                const ratingNum = Math.min(5, Math.max(1, parseInt(rev.rating, 10) || 5));
+                const starsHtml = Array.from({ length: 5 }, (_, idx) => {
+                    const filled = idx < ratingNum;
+                    return `<i class="${filled ? 'fa-solid text-gold' : 'fa-regular text-gray-300'} fa-star text-sm"></i>`;
+                }).join("");
+
+                const safeName = escapeHtml(rev.name);
+                const safeComment = escapeHtml(rev.comment);
+                const safeDate = escapeHtml(rev.date || "الآن");
+                const initial = escapeHtml((rev.name || "ع").trim().charAt(0) || "ع");
+
+                return `
+                    <article class="bg-white p-6 rounded-3xl border border-blush-200/80 shadow-soft flex flex-col justify-between gap-4 hover:border-blush-300 transition-colors">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1" aria-label="${ratingNum} من 5 نجوم">${starsHtml}</div>
+                                <span class="text-xs text-gray-400 font-medium">${safeDate}</span>
+                            </div>
+                            <p class="text-sm text-gray-700 leading-relaxed break-words">"${safeComment}"</p>
+                        </div>
+                        <div class="flex items-center justify-between gap-3 pt-3 border-t border-blush-100">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-full bg-blush-100 text-roseDark-dark font-bold flex items-center justify-center text-sm shrink-0 border border-blush-200">
+                                    ${initial}
+                                </div>
+                                <span class="font-bold text-sm text-roseDark-dark truncate">${safeName}</span>
+                            </div>
+                            <span class="text-[11px] font-bold text-gold-dark bg-gold/10 px-2.5 py-0.5 rounded-full shrink-0">${ratingNum}/5</span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function openReviewModal() {
+            const form = document.getElementById("reviewForm");
+            if (form) form.reset();
+            clearReviewFieldError("revNameError");
+            clearReviewFieldError("revRatingError");
+            clearReviewFieldError("revCommentError");
+            selectStarRating(5);
+
+            const modal = document.getElementById("reviewModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                const nameInput = document.getElementById("revName");
+                if (nameInput) nameInput.focus();
+            }, 80);
+        }
+
+        function submitNewReview(event) {
+            event.preventDefault();
+            clearReviewFieldError("revNameError");
+            clearReviewFieldError("revRatingError");
+            clearReviewFieldError("revCommentError");
+
+            const name = document.getElementById("revName").value.trim();
+            const rating = parseInt(document.getElementById("revRating").value, 10);
+            const comment = document.getElementById("revComment").value.trim();
+
+            let hasError = false;
+            if (!name || name.length < 2) {
+                setReviewFieldError("revNameError", "يرجى كتابة اسمك الكريم (حرفان على الأقل).");
+                hasError = true;
+            }
+            if (!rating || rating < 1 || rating > 5) {
+                setReviewFieldError("revRatingError", "يرجى اختيار تقييم من 1 إلى 5 نجوم.");
+                hasError = true;
+            }
+            if (!comment || comment.length < 4) {
+                setReviewFieldError("revCommentError", "يرجى كتابة تعليق واضح يصف تجربتك.");
+                hasError = true;
+            }
+
+            if (hasError) {
+                showToast("يرجى التحقق من الحقول المطلوبة للتقييم", "error");
+                return;
+            }
+
+            reviews.unshift({
+                id: "rev-" + Date.now(),
+                name,
+                rating,
+                comment,
+                date: "الآن"
+            });
+
+            localStorage.setItem("sq_reviews", JSON.stringify(reviews));
+            renderReviews();
+            renderAdminReviewsList();
+            event.target.reset();
+            selectStarRating(5);
+            closeModal("reviewModal");
+            showToast("تم نشر تقييمك بنجاح! شكراً لمشاركتنا رأيك 🌸");
+        }
+
+        function deleteAdminReview(reviewId) {
+            reviews = reviews.filter(r => r.id !== reviewId);
+            localStorage.setItem("sq_reviews", JSON.stringify(reviews));
+            renderReviews();
+            renderAdminReviewsList();
+            showToast("تم حذف التقييم وتحديث المتوسط", "info");
+        }
+
+        function clearAllReviews() {
+            reviews = [];
+            localStorage.setItem("sq_reviews", JSON.stringify(reviews));
+            renderReviews();
+            renderAdminReviewsList();
+            showToast("تم حذف جميع التقييمات", "info");
+        }
+
+        function renderAdminReviewsList() {
+            const list = document.getElementById("adminReviewsList");
+            const badge = document.getElementById("adminReviewsCountBadge");
+            const tabBadge = document.getElementById("adminReviewsTabCount");
+            if (badge) badge.textContent = reviews.length;
+            if (tabBadge) tabBadge.textContent = reviews.length;
+            if (!list) return;
+
+            if (!reviews.length) {
+                list.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-blush-200 text-gray-500 text-sm">لا توجد تقييمات مسجلة حالياً</div>`;
+                return;
+            }
+
+            list.innerHTML = reviews.map(rev => {
+                const ratingNum = Math.min(5, Math.max(1, parseInt(rev.rating, 10) || 5));
+                const starsText = "★".repeat(ratingNum) + "☆".repeat(5 - ratingNum);
+                return `
+                    <div class="bg-white p-5 rounded-3xl border border-blush-200 shadow-xs flex flex-col justify-between gap-3">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-sm text-roseDark-dark">${escapeHtml(rev.name)}</span>
+                                <span class="text-xs text-gray-400">${escapeHtml(rev.date || "الآن")}</span>
+                            </div>
+                            <div class="text-gold text-sm tracking-wider">${starsText} <span class="text-xs font-bold text-gray-600">(${ratingNum}/5)</span></div>
+                            <p class="text-xs sm:text-sm text-gray-700 leading-relaxed break-words">"${escapeHtml(rev.comment)}"</p>
+                        </div>
+                        <div class="flex justify-end pt-2 border-t border-blush-100">
+                            <button type="button" onclick="deleteAdminReview('${escapeHtml(rev.id)}')" class="px-3.5 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>حذف التقييم</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // ==========================================
+        // دخول الإدارة والتحقق من الرمز ولوحة التحكم
+        // ==========================================
+        function getAdminPin() {
+            const saved = localStorage.getItem("sq_admin_pin");
+            return saved && saved.trim() ? saved.trim() : DEFAULT_PIN;
+        }
+
+        function clearPinError() {
+            const errEl = document.getElementById("adminPinError");
+            if (errEl) {
+                errEl.textContent = "";
+                errEl.classList.add("hidden");
+            }
+        }
+
+        function setPinError(msg) {
+            const errEl = document.getElementById("adminPinError");
+            if (errEl) {
+                errEl.textContent = msg;
+                errEl.classList.remove("hidden");
+            }
+        }
+
+        function openAdminAccess() {
+            if (isAdminAuthenticated) {
+                openAdminDashboard();
+                return;
+            }
+
+            const input = document.getElementById("adminPinInput");
+            if (input) input.value = "";
+            clearPinError();
+
+            const modal = document.getElementById("adminPinModal");
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+
+            setTimeout(() => {
+                if (input) input.focus();
+            }, 80);
+        }
+
+        function submitAdminPinFromButton() {
+            const form = document.getElementById("adminPinForm");
+            if (form) {
+                if (typeof form.requestSubmit === "function") {
+                    form.requestSubmit();
+                } else {
+                    verifyAdminPin({ preventDefault: () => {} });
+                }
+            }
+        }
+
+        function verifyAdminPin(event) {
+            if (event && typeof event.preventDefault === "function") {
+                event.preventDefault();
+            }
+
+            clearPinError();
+            const input = document.getElementById("adminPinInput");
+            const entered = (input?.value || "").trim();
+            const expectedPin = getAdminPin();
+
+            if (!entered) {
+                setPinError("يرجى إدخال الرمز السري أولاً.");
+                if (input) input.focus();
+                return;
+            }
+
+            if (entered === expectedPin) {
+                isAdminAuthenticated = true;
+                if (input) input.value = "";
+                closeModal("adminPinModal");
+                openAdminDashboard();
+                showToast("مرحباً بكِ في لوحة إدارة Sugar-qamar");
+            } else {
+                setPinError("الرمز السري غير صحيح، حاولي مرة أخرى.");
+                if (input) {
+                    input.select();
+                    input.focus();
+                }
+                showToast("الرمز السري غير صحيح", "error");
+            }
+        }
+
+        function lockAndExitAdminDashboard() {
+            isAdminAuthenticated = false;
+            closeAdminDashboard();
+            showToast("تم قفل جلسة الإدارة بنجاح", "info");
+        }
+
+        function openAdminDashboard() {
+            if (!isAdminAuthenticated) {
+                openAdminAccess();
+                return;
+            }
+
+            const dash = document.getElementById("adminDashboardModal");
+            if (!dash) return;
+            dash.classList.remove("hidden");
+
+            resetAdminProductForm();
+            renderAdminProductsList();
+            renderAdminReviewsList();
+            loadSupabaseInputs();
+            switchAdminTab("add-edit");
+        }
+
+        function closeAdminDashboard() {
+            const dash = document.getElementById("adminDashboardModal");
+            if (dash) dash.classList.add("hidden");
+            renderCategoryTabs();
+            renderProducts();
+            renderReviews();
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ["add-edit", "manage-cakes", "reviews", "settings"];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`adminPanel-${t}`);
+                const btn = document.getElementById(`adminTabBtn-${t}`);
+                if (panel) panel.classList.add("hidden");
+                if (btn) {
+                    btn.classList.remove("rose-gradient", "text-white", "shadow-soft");
+                    btn.classList.add("text-gray-700", "hover:bg-blush-50");
+                }
+            });
+
+            const activePanel = document.getElementById(`adminPanel-${tabName}`);
+            const activeBtn = document.getElementById(`adminTabBtn-${tabName}`);
+            if (activePanel) activePanel.classList.remove("hidden");
+            if (activeBtn) {
+                activeBtn.classList.add("rose-gradient", "text-white", "shadow-soft");
+                activeBtn.classList.remove("text-gray-700", "hover:bg-blush-50");
+            }
+
+            if (tabName === "manage-cakes") renderAdminProductsList();
+            if (tabName === "reviews") renderAdminReviewsList();
+            if (tabName === "settings") loadSupabaseInputs();
+        }
+
+        // إدارة صفوف الأحجام والأسعار في نموذج الإدارة
+        function addSizeRow(name = "", price = "") {
+            const container = document.getElementById("adminSizesContainer");
+            if (!container) return;
+            const row = document.createElement("div");
+            row.className = "flex items-center gap-2 size-row";
+            row.innerHTML = `
+                <input type="text" placeholder="اسم الحجم (مثال: وسط)" value="${escapeHtml(name)}" class="size-name flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white border border-blush-200 text-xs sm:text-sm focus:outline-none focus:border-roseDark">
+                <input type="number" min="0" step="any" placeholder="السعر ر.ي" value="${price !== "" ? escapeHtml(String(price)) : ""}" class="size-price w-28 sm:w-32 px-3 py-2.5 rounded-xl bg-white border border-blush-200 text-xs sm:text-sm focus:outline-none focus:border-roseDark">
+                <button type="button" onclick="removeSizeRow(this)" class="w-9 h-9 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 flex items-center justify-center shrink-0 transition-colors" title="حذف الحجم">
+                    <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeSizeRow(btnEl) {
+            const container = document.getElementById("adminSizesContainer");
+            if (!container) return;
+            const rows = container.querySelectorAll(".size-row");
+            if (rows.length <= 1) {
+                showToast("يجب إبقاء حجم واحد على الأقل", "info");
+                return;
+            }
+            btnEl.parentElement.remove();
+        }
+
+        async function handleAdminImageUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            try {
+                const compressed = await compressImageFile(file, 800, 0.72);
+                adminUploadedImageBase64 = compressed.dataUrl;
+                const urlInput = document.getElementById("prodImageUrl");
+                if (urlInput) urlInput.value = "";
+
+                showImagePreview(adminUploadedImageBase64, `الأبعاد: ${compressed.width}×${compressed.height}px (مضغوطة)`);
+                showToast("تم ضغط الصورة وتجهيزها بنجاح");
+            } catch (e) {
+                showToast("تعذر معالجة الصورة، جرّبي صورة أخرى", "error");
+            }
+        }
+
+        function handleImageUrlInput() {
+            const urlVal = (document.getElementById("prodImageUrl")?.value || "").trim();
+            if (urlVal) {
+                adminUploadedImageBase64 = "";
+                const fileInput = document.getElementById("prodImageFile");
+                if (fileInput) fileInput.value = "";
+                showImagePreview(urlVal, "صورة عبر رابط مباشر");
+            } else if (!adminUploadedImageBase64) {
+                hideImagePreview();
+            }
+        }
+
+        function showImagePreview(src, metaText) {
+            const box = document.getElementById("adminImagePreviewBox");
+            const img = document.getElementById("adminImagePreview");
+            const meta = document.getElementById("adminImageMeta");
+            if (img) img.src = src;
+            if (meta) meta.textContent = metaText || "";
+            if (box) box.classList.remove("hidden");
+        }
+
+        function hideImagePreview() {
+            const box = document.getElementById("adminImagePreviewBox");
+            const img = document.getElementById("adminImagePreview");
+            if (img) img.src = "";
+            if (box) box.classList.add("hidden");
+        }
+
+        function clearAdminImage() {
+            adminUploadedImageBase64 = "";
+            const fileInput = document.getElementById("prodImageFile");
+            const urlInput = document.getElementById("prodImageUrl");
+            if (fileInput) fileInput.value = "";
+            if (urlInput) urlInput.value = "";
+            hideImagePreview();
+            showToast("تم مسح الصورة", "info");
+        }
+
+        function resetAdminProductForm() {
+            const form = document.getElementById("adminProductForm");
+            if (form) form.reset();
+
+            document.getElementById("editProductId").value = "";
+            document.getElementById("productFormTitle").textContent = "إضافة كيكة جديدة";
+            document.getElementById("saveProductSubmitText").textContent = "حفظ الكيكة في المتجر";
+            document.getElementById("adminAddTabText").textContent = "إضافة / تعديل كيك";
+            document.getElementById("cancelEditBtn").classList.add("hidden");
+            document.getElementById("prodRating").value = "4.9";
+            adminUploadedImageBase64 = "";
+            hideImagePreview();
+
+            const container = document.getElementById("adminSizesContainer");
+            if (container) {
+                container.innerHTML = "";
+                addSizeRow("صغير", "");
+                addSizeRow("وسط", "");
+            }
+
+            const datalist = document.getElementById("existingCategoriesList");
+            if (datalist) {
+                const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
+                datalist.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">`).join("");
+            }
+        }
+
+        async function saveAdminProduct(event) {
+            event.preventDefault();
+
+            const editId = document.getElementById("editProductId").value.trim();
+            const name = document.getElementById("prodName").value.trim();
+            const category = document.getElementById("prodCategory").value.trim();
+            const description = document.getElementById("prodDesc").value.trim();
+            const bestseller = document.getElementById("prodBestseller").checked;
+            const ratingRaw = parseFloat(document.getElementById("prodRating").value);
+            const rating = isNaN(ratingRaw) ? 4.9 : Math.min(5, Math.max(1, ratingRaw));
+            const urlInput = document.getElementById("prodImageUrl").value.trim();
+
+            if (!name) {
+                showToast("يرجى كتابة اسم الكيكة", "error");
+                return;
+            }
+            if (!category) {
+                showToast("يرجى كتابة اسم القسم", "error");
+                return;
+            }
+            if (!description) {
+                showToast("يرجى كتابة وصف الكيكة ومكوناتها", "error");
+                return;
+            }
+
+            const sizeRows = document.querySelectorAll("#adminSizesContainer .size-row");
+            const sizes = [];
+            sizeRows.forEach(row => {
+                const sName = (row.querySelector(".size-name")?.value || "").trim();
+                const sPrice = parseFloat(row.querySelector(".size-price")?.value);
+                if (sName && !isNaN(sPrice) && sPrice >= 0) {
+                    sizes.push({ name: sName, price: sPrice });
+                }
+            });
+
+            if (sizes.length === 0) {
+                showToast("يرجى إضافة حجم واحد وسعر صحيح على الأقل", "error");
+                return;
+            }
+
+            let finalImage = adminUploadedImageBase64 || urlInput;
+            if (!finalImage && editId) {
+                const existing = products.find(p => p.id === editId);
+                if (existing) finalImage = existing.image || "";
+            }
+
+            const productObj = {
+                id: editId || "cake-" + Date.now(),
+                name,
+                category,
+                description,
+                sizes,
+                image: finalImage,
+                bestseller,
+                rating
+            };
+
+            if (editId) {
+                const idx = products.findIndex(p => p.id === editId);
+                if (idx > -1) products[idx] = productObj;
+                showToast("تم تعديل الكيكة وحفظ التغييرات!");
+            } else {
+                products.unshift(productObj);
+                showToast("تمت إضافة الكيكة الجديدة للمتجر!");
+            }
+
+            saveProductsLocal();
+            renderCategoryTabs();
+            renderProducts();
+            renderAdminProductsList();
+            resetAdminProductForm();
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from("products").upsert({ id: productObj.id, data: productObj });
+                } catch (e) {
+                    console.warn("Cloud product upsert error", e);
+                }
+            }
+        }
+
+        function editAdminProduct(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+
+            switchAdminTab("add-edit");
+
+            document.getElementById("editProductId").value = prod.id;
+            document.getElementById("prodName").value = prod.name;
+            document.getElementById("prodCategory").value = prod.category;
+            document.getElementById("prodDesc").value = prod.description;
+            document.getElementById("prodBestseller").checked = Boolean(prod.bestseller);
+            document.getElementById("prodRating").value = prod.rating || 4.9;
+
+            const isDataUrl = prod.image && prod.image.startsWith("data:");
+            adminUploadedImageBase64 = isDataUrl ? prod.image : "";
+            document.getElementById("prodImageUrl").value = !isDataUrl && prod.image ? prod.image : "";
+
+            if (prod.image) {
+                showImagePreview(prod.image, isDataUrl ? "صورة محفوظة ومضغوطة" : "صورة عبر رابط");
+            } else {
+                hideImagePreview();
+            }
+
+            const container = document.getElementById("adminSizesContainer");
+            container.innerHTML = "";
+            (prod.sizes && prod.sizes.length ? prod.sizes : [{ name: "وسط", price: 0 }]).forEach(s => {
+                addSizeRow(s.name, s.price);
+            });
+
+            document.getElementById("productFormTitle").textContent = "تعديل الكيكة: " + prod.name;
+            document.getElementById("saveProductSubmitText").textContent = "تحديث بيانات الكيكة";
+            document.getElementById("adminAddTabText").textContent = "تعديل كيكة";
+            document.getElementById("cancelEditBtn").classList.remove("hidden");
+
+            document.getElementById("adminDashboardModal").scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        async function deleteAdminProduct(id) {
+            products = products.filter(p => p.id !== id);
+            favorites = favorites.filter(favId => favId !== id);
+            localStorage.setItem("sq_favorites", JSON.stringify(favorites));
+            saveProductsLocal();
+            updateBadges();
+            renderCategoryTabs();
+            renderProducts();
+            renderAdminProductsList();
+            showToast("تم حذف الكيكة بنجاح", "info");
+
+            if (supabaseClient) {
+                try {
+                    await supabaseClient.from("products").delete().eq("id", id);
+                } catch (e) {}
+            }
+        }
+
+        function clearAllProducts() {
+            products = [];
+            favorites = [];
+            localStorage.setItem("sq_favorites", JSON.stringify(favorites));
+            saveProductsLocal();
+            updateBadges();
+            renderCategoryTabs();
+            renderProducts();
+            renderAdminProductsList();
+            showToast("تم حذف جميع الكيكات", "info");
+        }
+
+        function renderAdminProductsList() {
+            const countEl = document.getElementById("adminProductsCount");
+            const tabCountEl = document.getElementById("adminCakesTabCount");
+            if (countEl) countEl.textContent = products.length;
+            if (tabCountEl) tabCountEl.textContent = products.length;
+
+            const list = document.getElementById("adminProductsList");
+            if (!list) return;
+
+            if (products.length === 0) {
+                list.innerHTML = `
+                    <div class="col-span-full bg-white p-10 rounded-3xl border border-blush-200 text-center space-y-3">
+                        <div class="w-14 h-14 rounded-2xl bg-blush-50 text-roseDark flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <h4 class="font-bold text-base text-roseDark-dark">لا توجد كيكات مضافة حتى الآن</h4>
+                        <p class="text-xs text-gray-500">انتقلي إلى تبويب "إضافة / تعديل كيك" لإضافة أول كيكة.</p>
+                        <button type="button" onclick="switchAdminTab('add-edit'); resetAdminProductForm();" class="px-5 py-2.5 rounded-xl rose-gradient text-white text-xs font-bold shadow-soft">
+                            إضافة كيكة الآن
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = products.map(p => `
+                <div class="bg-white p-4 rounded-2xl border border-blush-200 shadow-xs flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <img src="${escapeHtml(p.image || 'https://placehold.co/120x120/FDF2F6/D97E99?text=Cake')}" alt="${escapeHtml(p.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blush-50 border border-blush-100">
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <h4 class="font-bold text-sm text-roseDark-dark truncate">${escapeHtml(p.name)}</h4>
+                                <span class="px-2 py-0.5 rounded-md bg-blush-100 text-roseDark-dark text-[10px] font-bold shrink-0">${escapeHtml(p.category)}</span>
+                                ${p.bestseller ? '<span class="px-2 py-0.5 rounded-md bg-gold/20 text-gold-dark text-[10px] font-bold shrink-0">الأكثر طلباً</span>' : ''}
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1 truncate">
+                                ${(p.sizes || []).map(s => `${escapeHtml(s.name)} (${formatPrice(s.price)})`).join(" | ")}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editAdminProduct('${escapeHtml(p.id)}')" class="p-2.5 rounded-xl bg-blush-50 text-roseDark-dark hover:bg-blush-100 transition-colors" title="تعديل">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </button>
+                        <button type="button" onclick="deleteAdminProduct('${escapeHtml(p.id)}')" class="p-2.5 rounded-xl bg-red-50 text-red-500 hover:bg-red-100 transition-colors" title="حذف">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // ==========================================
+        // إعدادات الإدارة، الرمز السري، والربط السحابي الاختياري
+        // ==========================================
+        function changeAdminPin(event) {
+            event.preventDefault();
+            const input = document.getElementById("newAdminPinInput");
+            const newPin = (input?.value || "").trim();
+
+            if (!newPin || newPin.length < 4) {
+                showToast("يرجى إدخال رمز سري من 4 أرقام أو رموز على الأقل", "error");
+                return;
+            }
+
+            localStorage.setItem("sq_admin_pin", newPin);
+            if (input) input.value = "";
+            showToast("تم تحديث الرمز السري للإدارة بنجاح!");
+        }
+
+        function resetDefaultAdminPin() {
+            localStorage.setItem("sq_admin_pin", DEFAULT_PIN);
+            const input = document.getElementById("newAdminPinInput");
+            if (input) input.value = "";
+            showToast("تمت استعادة الرمز الافتراضي (10122008)");
+        }
+
+        function clearLocalOrdersHistory() {
+            myOrders = [];
+            localStorage.setItem("sq_orders", JSON.stringify(myOrders));
+            updateBadges();
+            showToast("تم مسح سجل الطلبات المحلي", "info");
+        }
+
+        function clearLocalCartOnly() {
+            cart = [];
+            saveCart();
+            showToast("تم تفريغ السلة الحالية", "info");
+        }
+
+        function resetAllStoreData() {
+            products = [];
+            reviews = [...DEFAULT_REVIEWS];
+            cart = [];
+            favorites = [];
+            myOrders = [];
+
+            localStorage.setItem("sq_products", JSON.stringify(products));
+            localStorage.setItem("sq_reviews", JSON.stringify(reviews));
+            localStorage.setItem("sq_cart", JSON.stringify(cart));
+            localStorage.setItem("sq_favorites", JSON.stringify(favorites));
+            localStorage.setItem("sq_orders", JSON.stringify(myOrders));
+            localStorage.setItem("sq_admin_pin", DEFAULT_PIN);
+
+            updateBadges();
+            renderCategoryTabs();
+            renderProducts();
+            renderReviews();
+            renderAdminProductsList();
+            renderAdminReviewsList();
+            resetAdminProductForm();
+            showToast("تمت إعادة ضبط بيانات المتجر بالكامل", "info");
+        }
+
+        function initSupabase() {
+            const url = localStorage.getItem("sq_sb_url");
+            const key = localStorage.getItem("sq_sb_key");
+            const statusEl = document.getElementById("cloudStatusIndicator");
+            if (url && key && window.supabase) {
+                try {
+                    supabaseClient = window.supabase.createClient(url, key);
+                    if (statusEl) statusEl.textContent = "متصل بالسحابة (Supabase) ☁️";
+                } catch (e) {
+                    console.error("Supabase init error", e);
+                }
+            } else {
+                supabaseClient = null;
+                if (statusEl) statusEl.textContent = "التخزين المحلي نشط على الجهاز";
+            }
+        }
+
+        function loadSupabaseInputs() {
+            const urlInput = document.getElementById("sbUrlInput");
+            const keyInput = document.getElementById("sbKeyInput");
+            if (urlInput) urlInput.value = localStorage.getItem("sq_sb_url") || "";
+            if (keyInput) keyInput.value = localStorage.getItem("sq_sb_key") || "";
+        }
+
+        async function saveSupabaseConfig() {
+            const url = (document.getElementById("sbUrlInput")?.value || "").trim();
+            const key = (document.getElementById("sbKeyInput")?.value || "").trim();
+
+            if (!url || !key) {
+                localStorage.removeItem("sq_sb_url");
+                localStorage.removeItem("sq_sb_key");
+                initSupabase();
+                showToast("تم إيقاف الربط السحابي والبقاء على التخزين المحلي", "info");
+                return;
+            }
+
+            localStorage.setItem("sq_sb_url", url);
+            localStorage.setItem("sq_sb_key", key);
+            initSupabase();
+            showToast("تم حفظ إعدادات Supabase بنجاح!");
+            await syncFromCloud(true);
+        }
+
+        async function syncFromCloud(notify = false) {
+            if (!supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient.from("products").select("*");
+                if (!error && data && data.length > 0) {
+                    products = data.map(row => row.data).filter(Boolean);
+                    saveProductsLocal();
+                    renderCategoryTabs();
+                    renderProducts();
+                    renderAdminProductsList();
+                }
+                if (notify) showToast("تمت المزامنة مع السحابة بنجاح ☁️");
+            } catch (e) {
+                if (notify) showToast("تعذر الاتصال بالسحابة، تأكدي من البيانات والجداول", "error");
+            }
+        }
+
+        async function pushLocalProductsToCloud() {
+            if (!supabaseClient) {
+                showToast("يرجى حفظ بيانات Supabase أولاً", "error");
+                return;
+            }
+            try {
+                const rows = products.map(p => ({ id: p.id, data: p }));
+                const { error } = await supabaseClient.from("products").upsert(rows);
+                if (error) throw error;
+                showToast("تم رفع الكيكات الحالية إلى السحابة بنجاح!");
+            } catch (e) {
+                showToast("خطأ في الرفع: تأكدي من إنشاء جدول products في Supabase", "error");
+            }
+        }
+    </script>
+</body>
+</html>
